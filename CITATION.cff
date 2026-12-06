@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, the formalisation, or the archived logs, please cite the accompanying manuscript and this archive."
+title: "Phenomenological Benchmarks, Vacuum Stiffness Bounds, E6 Pati-Salam Unification, Internal A5-perp Mixing, and Mirror-Wall Constraints under Cut-and-Project E8 Boundary Conditions"
+type: software
+authors:
+  - family-names: Chen
+    given-names: Yen-Fu
+    orcid: "https://orcid.org/0009-0007-5349-6846"
+    affiliation: "Jecision Digital Co., Ltd."
+    email: "dev@jecision.com"
+url: "https://github.com/kqalea/e8-self-tuning-phenomenology"
+repository-code: "https://github.com/kqalea/e8-self-tuning-phenomenology"
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+keywords:
+  - E8 lattice
+  - cut-and-project
+  - quasicrystal
+  - phenomenology
+  - Pati-Salam unification
+  - proton decay
+  - neutrino mixing
+  - mirror fermions
+  - Lean 4

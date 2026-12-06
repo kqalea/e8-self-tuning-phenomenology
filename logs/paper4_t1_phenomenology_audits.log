@@ -1,0 +1,285 @@
+======================================================================================================================
+Paper 4 (P4-T1) -- canonical D6 phenomenology audits
+Single-file, zero-dependency Rust engine; all inputs copied from the Phase 9B/10B/10C/10D reference engines.
+======================================================================================================================
+[self-check 0] Machacek-Vaughn 2-loop generator vs analytic SM: max error = 6.22e-15 (< 1e-13) [PASS]
+  lattice cutoffs: canonical kappa = 3.5660 -> M_lat = 3.4237e18 GeV | historical kappa = 3.4092 -> M_lat = 3.5812e18 GeV
+  fermion band: kappa in [2.80, 4.73] -> upper edge M_lat = 2.5812e18 GeV
+
+[Audit 1] Canonical D6 vs historical Icosian vs Paper 3B fermion band
+  Inputs: M_P = 1.22089e19 GeV | canonical kappa = 3.5660 (Paper 3B v1.0.1) | historical kappa = 3.4092
+          fermion band kappa in [2.80, 4.73] (upper edge M_lat = 2.581e18 GeV)
+
+[Audit 1a] 9B-m1 phason zero-pressure state: chi_q^-1/M_P^4 and open-phason Gamma_ph/H_0
+  9B-1A anchors (kappa independent): q0 = 3.725075e6, chi_q^-1(q0) = 4.489651e9 (raw 8D units)
+  LLR line: |Gdot/G|_0 = 2 H0 exp(-Gamma t0/2) < 7e-14 yr^-1 -> Gamma_ph/H0 > 15.258 (analytic 2 ln(2/lr))
+  --------------------------------------------------------------------------------------------------------------
+  kappa   | M_lat (GeV) | chi_q^-1/M_P^4 | |DeltaV|_BBN max | Gamma_ph/H0 at Gamma=0 | Gamma_ph/H0 lower bound | verdict
+  --------------------------------------------------------------------------------------------------------------
+  canonical | 3.4237e18 |      0.048081 |        0.007212 |                  2.000 |                  15.258 | Gamma=0 excluded; open phason required
+  historical | 3.5812e18 |      0.057556 |        0.008633 |                  2.000 |                  15.258 | Gamma=0 excluded; open phason required
+  --------------------------------------------------------------------------------------------------------------
+  BBN scan: |DeltaG/G| = (2/3)|DeltaV|/chi_q^-1 must stay < 0.10 (same four transition scales as 9B-1D)
+  DeltaV/M_P^4 | canonical | historical | BBN verdict
+        1e-79 |  1.39e-78 |   1.16e-78 | SAFE (both)
+        1e-68 |  1.39e-67 |   1.16e-67 | SAFE (both)
+        1e-12 |  1.39e-11 |   1.16e-11 | SAFE (both)
+         1e-2 |   1.39e-1 |    1.16e-1 | EXCLUDED (both)
+  => the LLR Gamma threshold is identical for both kappa (15.258 H0): the open-phason conclusion is invariant.
+  => only the Planck-scale transition (1e-2) is BBN excluded in both cases; the QCD/EW/GUT rows are safe.
+
+[Audit 1b] Explicit (N_F, N_B) decomposition for PS-1 / PS-2 / PS-3
+  -----------------------------------------------------------------------------------------------------
+  model                            | N_F (real) | N_B (real) | N_F + N_B | expected (N_F,N_B) | assert
+  -----------------------------------------------------------------------------------------------------
+  PS-1 (Phi + chi_R)               |         96 |         66 |       162 | ( 96,  66)       | PASS
+  PS-2 (Phi + Delta_R)             |         96 |        110 |       206 | ( 96, 110)       | PASS
+  PS-3 (Phi + Delta_R + 3x27_F)    |        162 |        110 |       272 | (162, 110)       | PASS
+  -----------------------------------------------------------------------------------------------------
+  decomposition: gauge = 42 real (15 + 3 + 3 vectors x 2); Phi(1,2,2) = 8 real;
+                 chi_R(4,1,2) = 16 real; Delta_R(10,1,3) = 60 real;
+                 16_F per generation = 16 real; 27_F per generation = 27 real (16 + 10 + 1).
+  => all three representations hit the quoted integer counts: 96/66, 96/110, 162/110 (assert PASS)
+
+[Audit 1c] 10B-m1b generation sandwich N_g = 1..6 at M_lat = 3.424e18 and 2.581e18 GeV
+  PS-3: 3 x 27_F + Phi + Delta_R; red lines: N_F > N_B, 2-loop closure, alpha_GUT^-1 > 10, M_GUT < M_lat, tau_p > 2.4e34 yr
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  N_g | N_F | N_B | b_422 (4c,2L,2R)      | M_PS (GeV) | M_GUT (GeV) | alpha_GUT^-1 | tau_p (yr) | AF b_2L<0 | core @3.424 | core @2.581
+  ----------------------------------------------------------------------------------------------------------------------------------------
+    1 |  54 | 110 | [ -9.67, -5.00, +1.67] |    2.10e11 |     4.66e15 |        57.70 |   8.16e34 |       yes |        FAIL |         FAIL
+    2 | 108 | 110 | [ -7.67, -3.00, +3.67] |    1.66e11 |     6.27e15 |        49.74 |   1.99e35 |       yes |        FAIL |         FAIL
+    3 | 162 | 110 | [ -5.67, -1.00, +5.67] |    1.11e11 |     9.39e15 |        41.41 |   6.95e35 |       yes |        PASS |         PASS
+    4 | 216 | 110 | [ -3.67, +1.00, +7.67] |    5.05e10 |     1.74e16 |        32.37 |   5.03e36 |        no |        PASS |         PASS
+    5 | 270 | 110 | [ -1.67, +3.00, +9.67] |     1.48e5 |     5.07e18 |        10.78 |   3.99e45 |        no |        FAIL |         FAIL
+    6 | 324 | 110 | [ +0.33, +5.00,+11.67] |        --- |         --- |          --- |       --- |       --- | FAIL (Landau) | FAIL (Landau)
+  ----------------------------------------------------------------------------------------------------------------------------------------
+  core survivors at M_lat = 3.424e18: [3, 4]
+  core survivors at M_lat = 2.581e18: [3, 4]
+  survivors with SU(2)_L asymptotic freedom: [3]
+  => [3,4] survive both canonical and fermion-band-edge cutoffs; adding b_2L < 0 leaves only [3].
+
+[Audit 1d] 10C PSI/ILL zero-field line: D_min at kappa = 3.566 vs historical 3.4092
+  --------------------------------------------------------------------------------------------------------------------------------
+  M0   | E_0 source        | D_min (canonical) | D_min (old) | delta D | L_min (canonical) | L_min (old) | delta L (lp) | delta L (%)
+  --------------------------------------------------------------------------------------------------------------------------------
+  0.80 | hadronic 0.3 GeV  |             13.59 |       13.59 |   +0.00 |              48.5 |        46.3 |       +2.13 |    +4.60
+  0.80 | Planck M_lat      |             22.68 |       22.69 |   -0.01 |              80.9 |        77.4 |       +3.52 |    +4.56
+  0.50 | hadronic 0.3 GeV  |             28.80 |       28.80 |   +0.00 |             102.7 |        98.2 |       +4.52 |    +4.60
+  0.50 | Planck M_lat      |             49.90 |       49.92 |   -0.02 |             177.9 |       170.2 |       +7.75 |    +4.55
+  --------------------------------------------------------------------------------------------------------------------------------
+  reference 10C log values: M0=0.80 -> D_min 13.59 / 22.69; M0=0.50 -> 28.80 / 49.92 (E_0 = 0.3 GeV / M_lat).
+  => the hadronic-E_0 D_min is kappa independent; the Planck-E_0 D_min shifts only at the 0.04 percent level,
+     while the physical wall length L_min = kappa D_min grows by 4.6 percent under the canonical kappa.
+
+[Audit 2] PS-3 2-loop RGE threshold sensitivity and alpha_s(M_Z) propagation
+  PDG inputs: alpha_s(M_Z) = 0.1180 +/- 0.0009 | sin^2 theta_W(M_Z) = 0.23122 +/- 0.00004 | alpha_em^-1(M_Z) = 127.951 +/- 0.009
+  Derived at M_Z: alpha_1^-1 = 59.0197, alpha_2^-1 = 29.5848, alpha_3^-1 = 8.4746
+  Baseline b_422 = [ -5.67,  -1.00,  +5.67] | N_F = 162 | N_B = 110 | N_F > N_B: PASS
+
+[Audit 2a] Regression against the published 10B-m1 baseline (N_g = 3, zero thresholds)
+  ------------------------------------------------------------------------------------------------------------------
+  quantity      | 10B-m1 reference | this engine      | deviation (%) | tolerance | status
+  ------------------------------------------------------------------------------------------------------------------
+  M_PS (GeV)    |         1.110e11 |         1.112e11 |        0.1973 |       0.5% | PASS
+  M_GUT (GeV)   |         9.390e15 |         9.394e15 |        0.0422 |       0.5% | PASS
+  alpha_GUT^-1  |          4.141e1 |          4.141e1 |        0.0094 |       0.5% | PASS
+  tau_p (yr)    |         6.950e35 |         6.946e35 |        0.0546 |       2.0% | PASS
+  ------------------------------------------------------------------------------------------------------------------
+  PS-3 2-loop closure mismatch |alpha_2R^-1 - alpha_2L^-1| = 1.676e-10 (< 0.05): PASS
+  Machacek-Vaughn SM self-check = 6.22e-15; regression max deviation = 0.1973 percent
+  note: 10B-m1 quotes three significant digits, so M_PS = 1.112e11 lies inside the 1.11e11 rounding interval
+        and M_GUT = 9.394e15 lies inside the 9.39e15 interval; the regression is exact at published precision.
+  => regression status: PASS
+
+[Audit 2b] alpha_s(M_Z) error propagation (PS-3, N_g = 3)
+  ----------------------------------------------------------------------------------------------------------------
+  alpha_s(M_Z) | shift | M_PS (GeV) | M_GUT (GeV) | alpha_GUT^-1 | tau_p (yr) | tau_p / Super-K | M_GUT / M_lat (%)
+  ----------------------------------------------------------------------------------------------------------------
+        0.1162 | -2 sigma |    1.26e11 |     7.87e15 |        41.43 |   3.43e35 |            14.3 |         0.23
+        0.1171 | -1 sigma |    1.18e11 |     8.61e15 |        41.42 |   4.90e35 |            20.4 |         0.25
+        0.1180 | central |    1.11e11 |     9.39e15 |        41.41 |   6.95e35 |            28.9 |         0.27
+        0.1189 | +1 sigma |    1.05e11 |     1.02e16 |        41.39 |   9.80e35 |            40.9 |         0.30
+        0.1198 | +2 sigma |    9.86e10 |     1.11e16 |        41.38 |   1.38e36 |            57.4 |         0.33
+  ----------------------------------------------------------------------------------------------------------------
+
+[Audit 2b-ii] One-sigma propagation of sin^2 theta_W and alpha_em^-1 (alpha_s fixed at 0.1180)
+  ----------------------------------------------------------------------------------------------------------------
+  input variation          | M_PS (GeV) | M_GUT (GeV) | alpha_GUT^-1 | tau_p (yr) | tau_p / Super-K
+  ----------------------------------------------------------------------------------------------------------------
+  sin^2 thW -1 sigma       |    1.13e11 |     9.34e15 |        41.41 |   6.78e35 |            28.2
+  sin^2 thW +1 sigma       |    1.09e11 |     9.45e15 |        41.41 |   7.12e35 |            29.7
+  alpha_em^-1 -1 sigma     |    1.11e11 |     9.37e15 |        41.40 |   6.86e35 |            28.6
+  alpha_em^-1 +1 sigma     |    1.11e11 |     9.42e15 |        41.41 |   7.03e35 |            29.3
+  ----------------------------------------------------------------------------------------------------------------
+
+[Audit 2c] 1-loop heavy-threshold matching scan: 1000 uniform samples
+  Sampling: 6 log-ratios ln(M_heavy/M_scale) uniform in [-ln3,+ln3], mapped to Delta lambda in [-2,+2];
+            delta(alpha_i^-1) = -Delta lambda/(2 pi) at M_PS (4c,2L,2R) and at M_GUT (4c,2L,2R);
+            hadronic matrix element |alpha_H| multiplied by a uniform factor in [0.9,1.1] (tau_p ~ 1/alpha_H^2).
+  Deterministic LCG seed = 0x504434315F544155; alpha_s(M_Z) fixed at 0.1180 in this scan.
+  --------------------------------------------------------------------------------------------------------------------------
+  quantity      | median      | 68% band                 | 95% band                 | 95 band ratio
+  --------------------------------------------------------------------------------------------------------------------------
+  M_PS (GeV)    |    1.120e11 | [  5.03e10,   2.40e11] | [  2.68e10,   4.52e11] |     16.90
+  M_GUT (GeV)   |    9.471e15 | [  5.63e15,   1.52e16] | [  3.99e15,   2.44e16] |      6.11
+  alpha_GUT^-1  |       41.40 | [    41.26,     41.54] | [    41.12,     41.70] |      1.01
+  tau_p (yr)    |    7.130e35 | [  9.13e34,   4.79e36] | [  2.09e34,   3.39e37] |    1618.6
+  --------------------------------------------------------------------------------------------------------------------------
+  valid roots = 1000/1000 (100.0%) | tau_p > Super-K 2.4e34 yr: 971/1000 (97.1%)
+  Hyper-K window 2.4e34 < tau_p < 1e36 yr: 534/1000 (53.4%) | tau_p < 1e36 yr (all valid): 56.3%
+  => 1-loop thresholds widen M_GUT by a factor 6.1 and tau_p by 1618.6; the Super-K conclusion remains sample dependent.
+
+[Audit 3] UV new-degree-of-freedom feedback on kappa_SM / M_lat and the single-cutoff Lambda/M_P identity
+  Definition: kappa_SM = 2 sqrt(N_eff alpha_E8), alpha_E8 = 0.02694; N_eff = N_B + eta N_F, N_F = 2 N_Weyl.
+  Reference level 1: N_B = 28, N_Weyl = 45 (N_F = 90), eta = 1 -> N_eff = 118 -> kappa = 3.566 -> M_lat = 3.424e18 GeV.
+
+[Audit 3a] Four UV levels at eta = 1 (matter counted with unit per-Weyl weight)
+  ----------------------------------------------------------------------------------------------------------------------
+  level                                  | N_B  | N_Weyl | N_F  | N_eff | kappa_SM | M_lat (GeV) | M_lat/M_GUT | in band?
+  ----------------------------------------------------------------------------------------------------------------------
+  1 pure SM                              |   28 |     45 |   90 |   118 |    3.566 |    3.424e18 |       364.5 | YES
+  2 SM + 3 nu_R                          |   28 |     48 |   96 |   124 |    3.655 |    3.340e18 |       355.5 | YES
+  3 PS-3 3x27_F + Phi + Delta_R          |  110 |     81 |  162 |   272 |    5.414 |    2.255e18 |       240.1 | NO
+  4 full E6 gauge + 3x27_F + breaking Higgs |  380 |     81 |  162 |   542 |    7.642 |    1.598e18 |       170.1 | NO
+  ----------------------------------------------------------------------------------------------------------------------
+  Level 4 counting: N_B = 156 (78 E6 vectors x 2) + 156 (complex 78_H) + 8 (Phi) + 60 (Delta_R) = 380;
+                    N_Weyl = 3 x 27 = 81.  The breaking-Higgs sector is not unique; this is the conservative
+                    maximal set used by the 10B-m1 Pati-Salam chain, quoted to expose the UV sensitivity.
+                    Alternative E6-only breaking (78_H, no Phi/Delta_R): N_B = 312, N_eff = 474, kappa = 7.147,
+                    M_lat = 1.708e18 GeV; the qualitative conclusion (outside the band, M_lat > M_GUT) is unchanged.
+
+[Audit 3b] Per-Weyl fermion weight eta in {0.5, 1.0, 2.0}: N_eff = N_B + eta N_F
+  -----------------------------------------------------------------------------------------------------------------------------
+  level                                  | eta  | N_eff | kappa_SM | M_lat (GeV) | M_lat/M_GUT | band [2.80,4.73]
+  -----------------------------------------------------------------------------------------------------------------------------
+  1 pure SM                              |  0.5 |  73.0 |    2.805 |    4.353e18 |       463.4 | inside
+  1 pure SM                              |  1.0 | 118.0 |    3.566 |    3.424e18 |       364.5 | inside
+  1 pure SM                              |  2.0 | 208.0 |    4.734 |    2.579e18 |       274.5 | above
+  2 SM + 3 nu_R                          |  0.5 |  76.0 |    2.862 |    4.266e18 |       454.1 | inside
+  2 SM + 3 nu_R                          |  1.0 | 124.0 |    3.655 |    3.340e18 |       355.5 | inside
+  2 SM + 3 nu_R                          |  2.0 | 220.0 |    4.869 |    2.507e18 |       266.9 | above
+  3 PS-3 3x27_F + Phi + Delta_R          |  0.5 | 191.0 |    4.537 |    2.691e18 |       286.5 | inside
+  3 PS-3 3x27_F + Phi + Delta_R          |  1.0 | 272.0 |    5.414 |    2.255e18 |       240.1 | above
+  3 PS-3 3x27_F + Phi + Delta_R          |  2.0 | 434.0 |    6.839 |    1.785e18 |       190.0 | above
+  4 full E6 gauge + 3x27_F + breaking Higgs |  0.5 | 461.0 |    7.048 |    1.732e18 |       184.4 | above
+  4 full E6 gauge + 3x27_F + breaking Higgs |  1.0 | 542.0 |    7.642 |    1.598e18 |       170.1 | above
+  4 full E6 gauge + 3x27_F + breaking Higgs |  2.0 | 704.0 |    8.710 |    1.402e18 |       149.2 | above
+  -----------------------------------------------------------------------------------------------------------------------------
+  => eta = 0.5 reproduces the lower band edge (2.805); eta = 2 lands at 4.734, essentially the upper edge 4.73;
+     PS-3 and full E6 exceed the band at eta = 1, so UV dof feedback is a leading systematic for Paper 4.
+
+[Audit 3c] Single-cutoff identity: Lambda/M_P = sqrt((2 f0/f2)(T_tot/N_Weyl) alpha_GUT)
+  alpha_GUT = 1/41.41 = 0.024151; M_GUT = 9.394e15 GeV; canonical M_lat = 3.424e18 GeV
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  sector     | T_tot/N_Weyl | f0/f2 | Lambda (GeV) | Lambda/M_P | Lambda/M_lat | Lambda/M_GUT | M_lat/M_GUT | verdict
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  PS-3       |     0.111111 |   0.5 |     6.324e17 |     0.0518 |       0.1847 |         67.3 |       364.5 | M_GUT << Lambda, M_lat PASS
+  PS-3       |     0.111111 |   1.0 |     8.944e17 |     0.0733 |       0.2612 |         95.2 |       364.5 | M_GUT << Lambda, M_lat PASS
+  PS-3       |     0.111111 |   2.0 |     1.265e18 |     0.1036 |       0.3695 |        134.6 |       364.5 | M_GUT << Lambda, M_lat PASS
+  SM+3nu_R   |     0.125000 |   0.5 |     6.708e17 |     0.0549 |       0.1959 |         71.4 |       364.5 | M_GUT << Lambda, M_lat PASS
+  SM+3nu_R   |     0.125000 |   1.0 |     9.487e17 |     0.0777 |       0.2771 |        101.0 |       364.5 | M_GUT << Lambda, M_lat PASS
+  SM+3nu_R   |     0.125000 |   2.0 |     1.342e18 |     0.1099 |       0.3919 |        142.8 |       364.5 | M_GUT << Lambda, M_lat PASS
+  ---------------------------------------------------------------------------------------------------------------------------------------
+  => for all f0/f2 the cutoff sits between M_GUT and M_lat: 67-143x above M_GUT and 0.18-0.39 of M_lat.
+
+[Audit 4] 10D A5 flavour: GR1 + U12(theta_e) vs NuFIT 6.0 (NO, IC24 with/without SK-atm)
+  NuFIT 6.0 NO + SK-atm: sin^2 th12 = 0.308 +/- 0.0115, sin^2 th13 = 0.02215 +/- 0.00057,
+                         sin^2 th23 = 0.470 (published +0.017/-0.013; chi^2 uses 0.015), delta_CP = 212 (published +26/-41; chi^2 uses 33.5) deg.
+  NuFIT 6.0 NO no SK-atm: sin^2 th23 = 0.546 (chi^2 uses 0.021), delta_CP = 177 (published +19/-20; chi^2 uses 19.5) deg,
+                         sin^2 th12 and sin^2 th13 unchanged. This is the atmospheric interface split.
+
+[Audit 4a] Five observables and pulls (values rounded for display, chi^2 computed at full precision)
+  model                          | sin^2 th12 | sin^2 th23 | sin^2 th13 | delta_CP (deg) | J_CP      | chi^2 (+SK) | chi^2 (no SK)
+  ------------------------------------------------------------------------------------------------------------------------------------
+  GR1+U12, theta_e = theta_C     |    0.30800 |    0.48701 |    0.02531 |         286.45 |  -0.03432 |      37.052 |       70.219
+  GR1+U12, best fit 12.15 deg    |    0.30800 |    0.48867 |    0.02215 |         287.06 |  -0.03211 |       6.570 |       39.308
+  GR1-TM2 (texture-zero)         |    0.28265 |    0.48867 |    0.02215 |         287.06 |  -0.03132 |      11.429 |       44.168
+  ------------------------------------------------------------------------------------------------------------------------------------
+  GR1-TM2 definition: the 10D column-preserving texture-zero point with sin^2 th12 = 0.28265;
+  s23, s13 and delta_CP are held at the GR1+U12 best-fit values, so only the solar angle is shifted.
+  NuFIT 6.0 reference point      |    0.30800 |    0.47000 |    0.02215 |         212.00 |  -0.01777 |       0.000 |        0.000
+  ------------------------------------------------------------------------------------------------------------------------------------
+  reference cross-check: theta_e(best) = 12.1502 deg, theta_C = 13.0035 deg, ratio = 0.9344; psi(best) = 1.4087 rad
+  sin^2 th13 prediction at theta_e = theta_C: 0.025315 (0.5 sin^2 theta_C), pull vs NuFIT = +5.55 sigma
+
+[Audit 4a-ii] Pull table against the two NuFIT 6.0 atmospheric interfaces
+  model                          | pull s12 (+SK/no-SK) | pull s23 (+SK/no-SK) | pull s13 | pull delta (+SK/no-SK)
+  -----------------------------------------------------------------------------------------------------------------------
+  GR1+U12, theta_e = theta_C     |    +0.00 /   +0.00   |    +1.13 /   -2.81   |    +5.55 |    +2.22 /   +5.61
+  GR1+U12, best fit 12.15 deg    |    +0.00 /   +0.00   |    +1.24 /   -2.73   |    -0.00 |    +2.24 /   +5.64
+  GR1-TM2 (texture-zero)         |    -2.20 /   -2.20   |    +1.24 /   -2.73   |    -0.00 |    +2.24 /   +5.64
+  -----------------------------------------------------------------------------------------------------------------------
+  => the Cabibbo baseline is excluded by sin^2 th13 at +5.55 sigma (+SK); the 12.15 deg point survives with chi^2 = 6.57 (+SK).
+  => the no-SK interface prefers delta_CP = 177 deg and shifts the best-fit point to chi^2 = 39.31; this is the dominant Paper 4 systematic.
+
+[Audit 4b] Paper 1 v1.2.2 CMB birefringence interface and ground-spin safety headroom
+  Inputs (Paper 1 v1.2.2, not refitted here): beta_CMB = +0.366 deg, beta(alpha=0) = +0.277 deg, 2sigma_tot = +1.632 deg
+  ----------------------------------------------------------------------------------------------------
+  headroom = 2sigma_tot - beta_CMB        = +1.266 deg
+  beta_CMB - beta(alpha=0)                = +0.089 deg (absolute difference 0.089 deg)
+  beta(alpha=0) - beta_CMB                = -0.089 deg
+  |beta(alpha=0)|                          = 0.277 deg
+  pass criterion: headroom > 0 AND |beta(alpha=0)| < 2sigma_tot -> true
+  ----------------------------------------------------------------------------------------------------
+  => ground-spin channel is safe with headroom = +1.266 deg (77.6% of the 2sigma budget) and beta(alpha=0) well inside the envelope.
+  => this is the Paper 1 interface value only; Paper 4 performs no new CMB fit.
+  Paper 1 v1.2.2 interface: headroom = +1.266 deg; beta_CMB - beta(alpha=0) = +0.089 deg; criterion PASS.
+
+[Audit 4c] JUNO (2026-2028) and DUNE/Hyper-K (2028-2035) 3-sigma / 5-sigma falsification thresholds
+  Projected 1-sigma: JUNO s12 0.0020, s23 0.010, s13 0.00020, delta 25 deg, J 0.0030;
+                     DUNE/HK s12 0.0008, s23 0.004, s13 0.00010, delta 8 deg, J 0.0015.
+  A model is falsified at k sigma if the future measured value lies outside prediction +/- k sigma_proj.
+
+  [JUNO 2026-2028]
+  ------------------------------------------------------------------------------------------------------------------------------------------
+  model                          | observable | prediction | 1 sigma | 3 sigma interval | 5 sigma interval | |pred-NuFIT|/sigma | status
+  ------------------------------------------------------------------------------------------------------------------------------------------
+  GR1+U12 best                   | sin^2 th12 |    0.30800 |  0.0020 | [  0.30200,  0.31400] | [  0.29800,  0.31800] |               0.0 | testable
+  GR1+U12 best                   | sin^2 th23 |    0.48867 |  0.0100 | [  0.45867,  0.51867] | [  0.43867,  0.53867] |               1.9 | testable
+  GR1+U12 best                   | sin^2 th13 |    0.02215 |  0.0002 | [  0.02155,  0.02275] | [  0.02115,  0.02315] |               0.0 | testable
+  GR1+U12 best                   | delta_CP   |    287.060 |   25.00 |        [212.1,360) U [0,2.1] |       [162.1,360) U [0,52.1] |               3.0 | already >3 sigma
+  GR1+U12 best                   | J_CP       |   -0.03211 |  0.0030 | [ -0.04111, -0.02311] | [ -0.04711, -0.01711] |               4.8 | already >3 sigma
+  GR1-TM2                        | sin^2 th12 |    0.28265 |  0.0020 | [  0.27665,  0.28865] | [  0.27265,  0.29265] |              12.7 | already >5 sigma
+  GR1-TM2                        | sin^2 th23 |    0.48867 |  0.0100 | [  0.45867,  0.51867] | [  0.43867,  0.53867] |               1.9 | testable
+  GR1-TM2                        | sin^2 th13 |    0.02215 |  0.0002 | [  0.02155,  0.02275] | [  0.02115,  0.02315] |               0.0 | testable
+  GR1-TM2                        | delta_CP   |    287.060 |   25.00 |        [212.1,360) U [0,2.1] |       [162.1,360) U [0,52.1] |               3.0 | already >3 sigma
+  GR1-TM2                        | J_CP       |   -0.03132 |  0.0030 | [ -0.04032, -0.02232] | [ -0.04632, -0.01632] |               4.5 | already >3 sigma
+  ------------------------------------------------------------------------------------------------------------------------------------------
+
+  [DUNE/HK 2028-2035]
+  ------------------------------------------------------------------------------------------------------------------------------------------
+  model                          | observable | prediction | 1 sigma | 3 sigma interval | 5 sigma interval | |pred-NuFIT|/sigma | status
+  ------------------------------------------------------------------------------------------------------------------------------------------
+  GR1+U12 best                   | sin^2 th12 |    0.30800 |  0.0008 | [  0.30560,  0.31040] | [  0.30400,  0.31200] |               0.0 | testable
+  GR1+U12 best                   | sin^2 th23 |    0.48867 |  0.0040 | [  0.47667,  0.50067] | [  0.46867,  0.50867] |               4.7 | already >3 sigma
+  GR1+U12 best                   | sin^2 th13 |    0.02215 |  0.0001 | [  0.02185,  0.02245] | [  0.02165,  0.02265] |               0.0 | testable
+  GR1+U12 best                   | delta_CP   |    287.060 |    8.00 |                [263.1,311.1] |                [247.1,327.1] |               9.4 | already >5 sigma
+  GR1+U12 best                   | J_CP       |   -0.03211 |  0.0015 | [ -0.03661, -0.02761] | [ -0.03961, -0.02461] |               9.6 | already >5 sigma
+  GR1-TM2                        | sin^2 th12 |    0.28265 |  0.0008 | [  0.28025,  0.28505] | [  0.27865,  0.28665] |              31.7 | already >5 sigma
+  GR1-TM2                        | sin^2 th23 |    0.48867 |  0.0040 | [  0.47667,  0.50067] | [  0.46867,  0.50867] |               4.7 | already >3 sigma
+  GR1-TM2                        | sin^2 th13 |    0.02215 |  0.0001 | [  0.02185,  0.02245] | [  0.02165,  0.02265] |               0.0 | testable
+  GR1-TM2                        | delta_CP   |    287.060 |    8.00 |                [263.1,311.1] |                [247.1,327.1] |               9.4 | already >5 sigma
+  GR1-TM2                        | J_CP       |   -0.03132 |  0.0015 | [ -0.03582, -0.02682] | [ -0.03882, -0.02382] |               9.0 | already >5 sigma
+  ------------------------------------------------------------------------------------------------------------------------------------------
+  Explicit kill thresholds (outside these intervals the model is falsified):
+  * GR1+U12 best (prediction = 0.30800, 0.48867, 0.02215, 287.06 deg):
+    JUNO 3sigma      s12 [0.3020,0.3140] | s23 [0.4587,0.5187] | s13 [0.02155,0.02275] | delta [212.1,360) U [0,2.1]
+    JUNO 5sigma      s12 [0.2980,0.3180] | s23 [0.4387,0.5387] | s13 [0.02115,0.02315] | delta [162.1,360) U [0,52.1]
+    DUNE/HK 3sigma   s12 [0.3056,0.3104] | s23 [0.4767,0.5007] | s13 [0.02185,0.02245] | delta [263.1,311.1]
+    DUNE/HK 5sigma   s12 [0.3040,0.3120] | s23 [0.4687,0.5087] | s13 [0.02165,0.02265] | delta [247.1,327.1]
+  * GR1-TM2 (prediction sin^2 th12 = 0.28265):
+    JUNO 3sigma s12 [0.2767,0.2887] | JUNO 5sigma s12 [0.2727,0.2927] (current NuFIT 0.308 is 12.7 sigma away)
+    DUNE/HK 3sigma s12 [0.2802,0.2851] | DUNE/HK 5sigma s12 [0.2787,0.2867]
+  Note: J_CP is derived from the same angles and delta_CP; its pull is a consistency diagnostic, not an
+        independent experimental channel. The primary falsifiers are s12 (JUNO) and delta_CP (DUNE/HK).
+
+======================================================================================================================
+[p4-t1] summary
+  [Audit 1]  canonical kappa = 3.566 (M_lat = 3.424e18), historical 3.4092 (3.581e18); phason/LLR invariant; N_g = [3,4], AF = [3]
+  [Audit 1b] PS-1 96/66, PS-2 96/110, PS-3 162/110 all assert PASS
+  [Audit 2]  baseline M_GUT = 9.394e15, alpha_GUT^-1 = 41.41, tau_p = 6.95e35 yr; threshold bands reported
+  [Audit 3]  UV levels span kappa = 3.566 to 7.642; Lambda/M_P identity keeps M_GUT << Lambda, M_lat
+  [Audit 4]  GR1+U12 best chi^2(+SK) = 6.57; GR1-TM2 chi^2(+SK) = 11.43
+  Paper 1 v1.2.2 interface: headroom = +1.266 deg, beta_CMB - beta(alpha=0) = +0.089 deg, PASS
+======================================================================================================================
+[p4-t1] COMPLETE, total wall time 0.7s

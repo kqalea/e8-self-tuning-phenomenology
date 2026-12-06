@@ -1,0 +1,339 @@
+======================================================================================================================
+Paper 4 (P4-T2) -- referee-audit package for Sections 3 to 6
+Single-file, zero-dependency Rust engine; formulas reused from 9B-m1 / 10B-m1 / 10C / 10D and P4-T1.
+======================================================================================================================
+[self-check 0] Machacek-Vaughn 2-loop generator vs analytic SM: max error = 6.22e-15 (< 1e-13) [PASS]
+[self-check 1] PS-3 real dof: N_F = 162, N_B = 110, N_F > N_B: PASS
+
+[Audit T2-1] Section 3 -- heavy phason mass, PS-3 propagation, and the unified LLR 2-sigma bound
+  Inputs: Planck 2018 H0 = 67.4 km/s/Mpc = 6.8940e-11 yr^-1 | t0 = 4.354e17 s | M_P = 1.22089e19 GeV
+          M_Pl_bar = M_P/sqrt(8 pi) = 2.43536e18 GeV | LLR 2-sigma |Gdot/G| < 1.5e-13 yr^-1 (older 7.0e-14 baseline)
+
+  (a) PS-3 propagation of the canonical D6 compression modulus
+  --------------------------------------------------------------------------------------------------------------------
+  vacuum   | (N_F-N_B)/2 | scaling (n/31)^5 | chi_q^-1/M_P^4 | source
+  --------------------------------------------------------------------------------------------------------------------
+  SM (D6)  |        31   |        1.000000  |      0.048081 | canonical D6, kappa_SM = 3.566 (P4-T1 Audit 1a)
+  PS-3     |        26   |        0.415010  |      0.019954 | (26/31)^5 x chi_SM (P4-T1 Audit 1b)
+  --------------------------------------------------------------------------------------------------------------------
+  note: the referee sheet rounds the scaling to 0.41598 -> 0.020001; the exact (26/31)^5 = 0.415010 gives 0.019954
+        (0.23 percent lower). The exact value is propagated below; every quoted verdict is unchanged.
+
+  (b) heavy phason mass m_phi = sqrt(3 chi_q^-1 / (2 M_Pl_bar^2)) and the Cassini rebuttal
+      1 AU = 1.496e11 m = 7.5813e26 GeV^-1
+  --------------------------------------------------------------------------------------------------------------------------------
+  vacuum  | chi_q^-1/M_P^4 | m_phi (GeV) | m_phi/M_P | 1/m_phi (GeV^-1) | 1/m_phi (m) | m_phi r_AU | exp(-m_phi r_AU)
+  --------------------------------------------------------------------------------------------------------------------------------
+  SM (D6) |      0.048081 |   1.6437e19 |   1.34631 |       6.084e-20 |   1.201e-35 |   1.246e46 | 0.0
+  PS-3    |      0.019954 |   1.0589e19 |   0.86731 |       9.444e-20 |   1.864e-35 |   8.028e45 | 0.0
+  --------------------------------------------------------------------------------------------------------------------------------
+  exp(-m_phi r_AU) underflows to exactly 0.0 for both vacua: a Yukawa range 1/m_phi ~ 1e-35 m is 25 orders of magnitude
+  below the atomic scale, so the Cassini |alpha_G| < 1e-3 bound at AU separations is trivially satisfied. The M9/M10/M11
+  'light phason as a long-range fifth force' objection is quantitatively dead: the phason is Planck-mass heavy in both the
+  canonical SM and the PS-3 (26/31)^5-propagated vacuum.
+
+  (c) open-phason LLR 2-sigma bound: Gamma_ph/H0 > 2 ln(2 H0 / |Gdot/G|_max)
+  --------------------------------------------------------------------------------------------------------------------
+  |Gdot/G|_max (yr^-1) | 2 H0 / limit | Gamma_ph/H0 threshold | closed-system value | excess factor
+  --------------------------------------------------------------------------------------------------------------------
+  1.5e-13 (2 sigma)   |      919.200 |               13.6470 |          1.3788e-10 |          919
+  7.0e-14 (older)     |     1969.714 |               15.1713 |          1.3788e-10 |         1970
+  --------------------------------------------------------------------------------------------------------------------
+  => with the Planck 2018 H0 the 2-sigma LLR line demands Gamma_ph/H0 > 13.647; the older 7e-14 line demands > 15.171.
+     The 9B-m1 engine used H0 = 7.2e-11 yr^-1 for the 7e-14 line, which gives 15.258; with H0 = 6.894e-11 the same line
+     gives 15.171. Both thresholds are >>> 2, so a closed phason (Gamma = 0) is excluded at >> 2 sigma by LLR.
+     Exact Planck product H0 t0 = 0.9512 (t0 = 4.354e17 s = 13.80 Gyr): the 2-sigma line becomes Gamma_ph/H0 > 14.348
+     (the H0 t0 = 1 convention gives 13.647; the 7e-14 line scales identically to 15.950).
+
+  (d) PS-3 BBN |Delta G/G| = (2/3)|Delta V| / chi_q,PS3^-1
+  --------------------------------------------------------------------------------------------------------------------
+  |Delta V|/M_P^4 | |Delta V|/chi_q,PS3^-1 | |Delta G/G| | BBN verdict (< 0.10) | linear-response regime
+  --------------------------------------------------------------------------------------------------------------------
+       1.0e-79 |          5.0115e-78 |  3.341e-78 | SAFE                 | linear (ratio < 0.5)
+       1.0e-68 |          5.0115e-67 |  3.341e-67 | SAFE                 | linear (ratio < 0.5)
+       1.0e-12 |          5.0115e-11 |  3.341e-11 | SAFE                 | linear (ratio < 0.5)
+        1.0e-2 |           5.0115e-1 |   3.341e-1 | EXCLUDED             | NONLINEAR (ratio > 0.5)
+  --------------------------------------------------------------------------------------------------------------------
+  => QCD (1e-79), electroweak (1e-68) and GUT (1e-12) transitions are BBN-safe; the Planck-scale transition (1e-2) is
+     excluded with |Delta G/G| = 0.334. Its linear-response ratio is 0.5012 > 0.5, so the (2/3) factor is already at the
+     edge of validity and a full nonlinear solve can only strengthen the exclusion (flagged as requested).
+
+  (e) curved Jordan frame: K(q) = (q/q0)^(2/3), rho_vac(q) = eps(q) + DeltaV - mu q, mu = eps'(q0)
+      eps(q) = -A_SM q^(4/3) + b_ph q^(5/3) | A_SM = 69.974805 | b_ph = 169.33 x 0.225701 = 38.21795 | q0 = 0.7672832
+      stationarity d/dq(rho_vac/K^2) = 0 with DeltaV = +0.5: q*/q0 = 1.1117 (q* = 0.852999), residual = 0.00e0
+      rho_vac(q*) = 0.534991 -> |rho_res/DeltaV| = 1.0700: the Weinberg no-go holds (the effective vacuum energy grows)
+      reference: 9B-1B / Paper 4 quote q*/q0 = 1.1117 and |rho_res/DeltaV| = 1.070; reproduced here to 1e-4 and 5e-4.
+
+[Audit T2-2] Section 4 -- explicit d=6 proton decay, Dynkin-correlated thresholds, N_g = 5 UV feedback
+
+  (1) d=6 operator Gamma(p -> e+ pi0): explicit formula, constants, and 2-loop RGE inputs
+  Gamma = [ m_p / (16 pi f_pi^2) ] A_L^2 |alpha_H|^2 (1 + D + F)^2 (A_SR^2 + A_SL^2) [ 4 pi^2 alpha_GUT^2 / M_GUT^4 ] K_PS
+  ------------------------------------------------------------------------------------------------------------
+  constant | value      | unit   | role
+  ------------------------------------------------------------------------------------------------------------
+  m_p      | 0.938272   | GeV    | proton mass (prefactor)
+  m_pi     | 0.134977   | GeV    | neutral pion mass (phase space absorbed in the reference template)
+  f_pi     | 0.1304     | GeV    | pion decay constant
+  A_L      | 1.25       | -      | long-distance QCD renormalisation
+  A_SR     | 2.0        | -      | short-distance enhancement, right chirality
+  A_SL     | 2.0        | -      | short-distance enhancement, left chirality (A_SR^2+A_SL^2 = 8)
+  D        | 0.804      | -      | SU(6) axial-vector D
+  F        | 0.463      | -      | SU(6) axial-vector F (D + F = 1.267)
+  alpha_H  | 0.012      | GeV^3  | lattice-QCD hadronic matrix element |alpha_H|
+  V_ud     | 0.97420    | -      | CKM element (absorbed in the reference normalisation)
+  K_PS     | 1.0        | -      | reference pi0 phase-space / CKM normalisation
+  ------------------------------------------------------------------------------------------------------------
+  two-loop RGE inputs: alpha_s(M_Z) = 0.1180, sin^2 thW = 0.23122, alpha_em^-1 = 127.951,
+                       m_t = 172.76 GeV, m_h = 125.10 GeV, y_t(M_t) = 0.9345, lambda(M_t) = 0.12604.
+  There is no high-scale f_R running in this template: the only running is the 2-loop SM gauge/Yukawa
+  system from M_Z to M_PS and the 2-loop 4_c-2_L-2_R system from M_PS to M_GUT.
+
+  reference template at M_GUT = 9.3940e15 GeV, alpha_GUT^-1 = 41.406:
+    Gamma(p -> e+ pi0) = 3.0027e-68 GeV | tau_p = hbar/Gamma = 6.9462e35 yr
+  ------------------------------------------------------------------------------------------------------------
+  quantity      | 10B-m1 / P4-T1 reference | this engine | deviation (%) | tolerance | status
+  ------------------------------------------------------------------------------------------------------------
+  M_PS (GeV)    |                 1.110e11 |    1.112e11 |        0.1973 |      0.5% | PASS
+  M_GUT (GeV)   |                 9.390e15 |    9.394e15 |        0.0422 |      0.5% | PASS
+  alpha_GUT^-1  |                  4.141e1 |     4.141e1 |        0.0094 |      0.5% | PASS
+  tau_p (yr)    |                 6.950e35 |    6.946e35 |        0.0546 |      2.0% | PASS
+  PS-3 2-loop closure mismatch |alpha_2R^-1 - alpha_2L^-1| = 1.676e-10 (< 0.05): PASS
+  ------------------------------------------------------------------------------------------------------------
+  Phase-space and CKM factors quoted for transparency: (1-m_pi^2/m_p^2)^2 = 0.9590, V_ud^2 = 0.9491.
+  A literal d=6 normalisation with both factors would give tau_p = 7.632e35 yr (+9.9%); the reference template
+  absorbs them into the effective |alpha_H| and therefore quotes the conservative (shorter) lifetime.
+
+  (2) 1000-sample Dynkin-correlated heavy-threshold scan (fixed seed 0x503454325F544155)
+      alpha_UV^-1(mu) = alpha_EFT^-1(mu) + (1/2 pi) sum_h b_i^(h) x_h, x_h = ln(M_h/mu) ~ Uniform[-ln3,+ln3],
+      b_i^(h) = f_h T_i(R_h) d_tot/d_i with exact 1-loop Dynkin indices (f = 2/3 Weyl, 1/3 complex scalar, -11/3 vector).
+      At M_PS the shifts are formed in the (SU(3)_c, SU(2)_L, U(1)_Y) basis and mapped to (4_c,2_L,2_R) by
+      d4 = d3, d2L = d2, d2R = (5/3) d1 - (2/3) d3. At M_GUT the matching scale is defined as mu_GUT = M_XY
+      (x_XY = 0), so only the 9 heavy 78_H scalar components are sampled there (Weinberg-Hall convention).
+[threshold self-check] exact Dynkin sums (Weinberg-Hall content, tol 1e-5)
+  Delta_R 9 rows   : sum b_1 = 5.200000 (5.200000) | sum b_3 = 3.000000 (3.000000) -> PASS
+  10_F per gen (4) : sum b_1 = 0.666667 | sum b_2 = 0.666667 | sum b_3 = 0.666667 (each 0.666667) -> PASS
+  78_H 9 rows      : sum b_4 = 2.000000 | sum b_2L = 2.000000 | sum b_2R = 2.000000 (each 2.000000) -> PASS
+
+  M_PS threshold content (22 independent mass ratios: 1 Phi + 9 Delta_R + 4 x 3 10_F exotics)
+  -----------------------------------------------------------------------------------------------
+  submultiplet             | b_1 (U(1)_Y) | b_2 (SU(2)_L) | b_3 (SU(3)_c) | copies
+  -----------------------------------------------------------------------------------------------
+  Phi(1,2,+1/2) heavy      |       0.1000 |        0.1667 |        0.0000 |   1 x 1.0
+  Delta_R(6,1,+4/3)        |       2.1333 |        0.0000 |        0.8333 |   1 x 1.0
+  Delta_R(6,1,+1/3)        |       0.1333 |        0.0000 |        0.8333 |   1 x 1.0
+  Delta_R(6,1,-2/3)        |       0.5333 |        0.0000 |        0.8333 |   1 x 1.0
+  Delta_R(3,1,+2/3)        |       0.2667 |        0.0000 |        0.1667 |   1 x 1.0
+  Delta_R(3,1,-1/3)        |       0.0667 |        0.0000 |        0.1667 |   1 x 1.0
+  Delta_R(3,1,-4/3)        |       1.0667 |        0.0000 |        0.1667 |   1 x 1.0
+  Delta_R(1,1,0)           |       0.0000 |        0.0000 |        0.0000 |   1 x 1.0
+  Delta_R(1,1,-1)          |       0.2000 |        0.0000 |        0.0000 |   1 x 1.0
+  Delta_R(1,1,-2)          |       0.8000 |        0.0000 |        0.0000 |   1 x 1.0
+  10_F(3,-1/3) x3          |       0.1333 |        0.0000 |        0.3333 |   3 x 1.0
+  10_F(3bar,+1/3) x3       |       0.1333 |        0.0000 |        0.3333 |   3 x 1.0
+  10_F(1,2,+1/2) x3        |       0.2000 |        0.3333 |        0.0000 |   3 x 1.0
+  10_F(1,2,-1/2) x3        |       0.2000 |        0.3333 |        0.0000 |   3 x 1.0
+  -----------------------------------------------------------------------------------------------
+  M_GUT threshold content: 24 X,Y vectors plus the real 78_H of E6 decomposed under 4_c-2_L-2_R
+  -----------------------------------------------------------------------------------------------
+  submultiplet             | b_4 (SU(4)_c) | b_2L (SU(2)_L) | b_2R (SU(2)_R) | copies
+  -----------------------------------------------------------------------------------------------
+  X,Y gauge (6,2,2)        |     -14.6667 |       -22.0000 |       -22.0000 |   1 x 1.0
+  78_H (15,1,1)            |       0.6667 |         0.0000 |         0.0000 |   1 x 0.5
+  78_H (1,3,1)             |       0.0000 |         0.3333 |         0.0000 |   1 x 0.5
+  78_H (1,1,3)             |       0.0000 |         0.0000 |         0.3333 |   1 x 0.5
+  78_H (6,2,2)             |       0.6667 |         1.0000 |         1.0000 |   1 x 0.5
+  78_H (4,2,1)             |       0.1667 |         0.3333 |         0.0000 |   1 x 0.5
+  78_H (4bar,1,2)          |       0.1667 |         0.0000 |         0.3333 |   1 x 0.5
+  78_H (4bar,2,1)          |       0.1667 |         0.3333 |         0.0000 |   1 x 0.5
+  78_H (4,1,2)             |       0.1667 |         0.0000 |         0.3333 |   1 x 0.5
+  78_H (1,1,1)             |       0.0000 |         0.0000 |         0.0000 |   1 x 0.5
+  -----------------------------------------------------------------------------------------------
+  analytic prior RMS of alpha_GUT^-1: 78_H scalars 0.10 | X,Y vectors 0.00 by definition (mu_GUT = M_XY)
+  (the sampled threshold spread in the unified coupling comes only from the 78_H heavy scalars)
+  Bands are prior-predictive (flat draws over the heavy mass ratios), not posterior.
+  -----------------------------------------------------------------------------------------------------------------------------
+  quantity      |       median | 68% band                  | 95% band                  | source
+  -----------------------------------------------------------------------------------------------------------------------------
+  M_PS (GeV)    |     1.128e11 | [   6.542e10,   1.981e11] | [   3.941e10,   3.160e11] | Dynkin scan
+  M_GUT (GeV)   |     9.323e15 | [   6.898e15,   1.220e16] | [   5.409e15,   1.598e16] | Dynkin scan
+  alpha_GUT^-1  |       41.410 | [      41.21,      41.60] | [      41.02,      41.77] | Dynkin scan
+  tau_p (yr)    |     6.557e35 | [   1.972e35,   1.944e36] | [   7.549e34,   5.693e36] | Dynkin scan
+  M_PS (GeV)    |     1.120e11 | [   5.030e10,   2.400e11] | [   2.680e10,   4.520e11] | P4-T1 envelope
+  M_GUT (GeV)   |     9.471e15 | [   5.630e15,   1.520e16] | [   3.990e15,   2.440e16] | P4-T1 envelope
+  alpha_GUT^-1  |        41.40 | [      41.26,      41.54] | [      41.12,      41.70] | P4-T1 envelope
+  tau_p (yr)    |     7.130e35 | [   9.130e34,   4.790e36] | [   2.090e34,   3.390e37] | P4-T1 envelope
+  -----------------------------------------------------------------------------------------------------------------------------
+  valid roots = 1000/1000 (100.0%) | Super-K (> 2.4e34 yr) = 999/1000 = 0.9990 +/- 0.0010 (MC SE) | P4-T1: 0.9710
+  Hyper-K window [2.4e34, 1e36] yr = 636/1000 = 0.6360 +/- 0.0152 (MC SE) | P4-T1: 0.5340
+  => the exact Dynkin content replaces six independent +/-1/pi envelopes by one correlated 32-dimensional draw;
+     the 95% band ratios are M_PS 8.0 (P4-T1 16.9), M_GUT 3.0 (6.1), tau_p 75 (1619): the correlated
+     content is about a factor 2 narrower, because d2R = (5/3)d1 - (2/3)d3 links the three shifts and the
+     Y = T3R + (B-L)/2 hypercharges give a smaller b_1 sum than the naive independent envelope assumed.
+     Super-K pass fraction 0.9990 vs 0.9710 (P4-T1), i.e. +28.01 MC sigma: the pass conclusion is strengthened.
+
+  (3) N_g = 5 UV degree-of-freedom feedback and the K_L -> mu e bound
+  N_B = 110, N_Weyl = 135 -> N_F = 270, N_eff = 380
+  kappa_SM^UV = 2 sqrt(N_eff alpha_E8) = 6.3991 -> M_lat^UV = M_P/kappa = 1.9079e18 GeV
+  PS-3 N_g = 5 root: M_PS = 1.485e5 GeV = 148.5 TeV, M_GUT = 5.068e18 GeV
+  the SU(2)_L coupling is not asymptotically free at N_g = 5, so this root is already excluded by the
+  lattice-cutoff gate (M_GUT > M_lat^UV = 1.908e18 GeV); the K_L -> mu e bound is a second, independent kill.
+  K_L -> mu e (leptoquark exchange, rate ~ 1/M_PS^4): M_PS > 1.000e6 GeV = 1000 TeV required.
+  N_g = 5 gives M_PS = 1.485e5 GeV -> amplitude suppression ratio 6.7354, rate enhancement factor 2058.0
+  => the N_g = 5 point is excluded by K_L -> mu e by a factor 2058 in rate (assuming unit O(1) flavour rotation).
+
+[Audit T2-3] Section 5 -- GR1-TM2 copy-bug fix, NuFIT 6.0 asymmetric pulls, DUNE matter, solar MSW
+
+  (1) GR1-TM2 with the exact second-column invariant (copy-bug fix)
+      fixed sin^2 th13 = 0.02215; preserved second column of the LO GR1 matrix:
+      |U_e2|^2 = 1/(1+phi^2) = 0.276393 -> sin^2 th12 = 0.276393/(1-s13^2) = 0.282654 (10D value 0.28265)
+      |U_mu2|^2 = |U_tau2|^2 = (1-s1^2)/2 = 0.361803
+      cos(delta_CP) = [c12^2 c23^2 + s12^2 s23^2 s13^2 - 0.361803] / [2 c12 s12 c23 s23 s13]
+      free phase psi in [0, 2 pi): exact allowed interval sin^2 th23 in [0.407386, 0.592614] -> [0.4074, 0.5926]
+      reviewer point sin^2 th23 = 0.48867: cos delta_CP = +0.12025, delta_CP = 276.91 deg, J_CP = -0.03252
+      at the rounded reviewer value sin^2 th23 = 0.4887: cos delta_CP = +0.11993, delta_CP = 276.89 deg, J_CP = -0.03252
+      (the referee sheet quotes +0.1198 / 276.88 deg for this rounded point; the exact relation gives the values above,
+       a 0.01 deg rounding difference, while the copy-bug shift from 287.06 deg is 10.2 deg in either evaluation)
+      the old 287.06 deg was the GR1+U12 value copied verbatim into the GR1-TM2 row; the exact TM2
+      second-column relation gives 276.9 deg at the same sin^2 th23, i.e. a 10.2 deg copy-bug shift.
+
+      true best-fit point of the one-parameter curve (exact asymmetric errors):
+      ----------------------------------------------------------------------------------------------------
+      interface      | sin^2 th23 | delta_CP (deg) | J_CP      | chi^2  | pulls s12 / s13 / s23 / delta
+      ----------------------------------------------------------------------------------------------------
+      +SK (NO)       |    0.48727 |         277.77 |  -0.03245 |  12.74 |  -2.30 / +0.00 /  +1.02 /  +2.53
+      no-SK (NO)     |    0.58291 |         153.13 |  +0.01460 |   9.82 |  -2.30 / +0.00 /  +1.76 /  -1.19
+      ----------------------------------------------------------------------------------------------------
+      note: the no-SK optimum sits on the upper (sin delta > 0) branch, which the free phase permits; the
+      s12 pull is fixed at -2.30 by the second-column invariant and dominates both chi^2 values.
+
+  (2) NuFIT 6.0 asymmetric pulls for the five discrete groups
+      +SK (NO): s12^2 0.308 +0.012/-0.011, s13^2 0.02215 +0.00056/-0.00058, s23^2 0.470 +0.017/-0.013,
+                delta_CP 212 +26/-41 deg; no-SK (NO): s23^2 0.546 +/-0.021, delta_CP 177 +19/-20 deg.
+      pull rule: (pred > obs ? sigma_+ : sigma_-).
+  -------------------------------------------------------------------------------------------------------------------------------
+  model                  | s12^2  | s23^2   | s13^2  | delta_CP  | J_CP     | chi2(+SK) | chi2(no-SK) | delta pull (+SK/no-SK)
+  -------------------------------------------------------------------------------------------------------------------------------
+  TBM (A4) + U12         | 0.30800 | 0.48867 | 0.02215 |   263.05  | -0.03334 |     5.061 |      27.961 |  +1.96 /  +4.53
+  GR1 (A5) + U12         | 0.30800 | 0.48867 | 0.02215 |   287.06  | -0.03211 |     9.541 |      41.007 |  +2.89 /  +5.79
+  GR2 (D10) + U12        | 0.30800 | 0.48867 | 0.02215 |   257.90  | -0.03284 |     4.324 |      25.582 |  +1.77 /  +4.26
+  HG (D12) + U12         | 0.30800 | 0.48867 | 0.02215 |   299.04  | -0.02936 |    12.415 |      48.712 |  +3.35 /  +6.42
+  GR1-TM2 (+SK fit)      | 0.28265 | 0.48727 | 0.02215 |   277.77  | -0.03245 |    12.739 |      41.258 |  +2.53 /  +5.30
+  GR1-TM2 (no-SK fit)    | 0.28265 | 0.58291 | 0.02215 |   153.13  | +0.01460 |    51.483 |       9.822 |  -1.44 /  -1.19
+  -------------------------------------------------------------------------------------------------------------------------------
+  GR1+U12 delta_CP pull vs +SK: (287.06 - 212)/26 = +2.89 sigma (prediction above the central value -> sigma_+ = 26 deg)
+  GR1+U12 has two phase branches from the same |cos delta| = 0.2934: delta_CP = 287.06 deg (lower) and 72.94 deg (upper).
+  upper-branch pull vs +SK: (72.94 - 212)/41 = -3.39 sigma.
+
+  (3) DUNE 3-flavor matter evolution: L = 1300 km, E = 2.50 GeV, rho = 2.848 g/cm^3, Y_e = 0.5
+      V_CC = sqrt(2) G_F N_e = 1.086e-13 eV; antineutrino: V_CC -> -V_CC and delta_CP -> -delta_CP.
+      Delta m^2_21 = 7.49e-5 eV^2, Delta m^2_31 = 2.513e-3 eV^2 (NO); exact 3x3 Hermitian diagonalisation.
+  ----------------------------------------------------------------------------------------------------------------
+  model                  | delta_CP | P(nu_mu->nu_e) | P(nubar_mu->nubar_e) | A_CP (%) | A_CP vacuum (%)
+  ----------------------------------------------------------------------------------------------------------------
+  LO GR1 (theta13 = 0)   |    ---   |        0.00094 |               0.00093 |    +0.53 |       +0.00
+  GR1+U12 lower          |   287.06 |        0.07807 |               0.01567 |   +66.56 |      +29.39
+  GR1+U12 upper          |    72.94 |        0.04811 |               0.03446 |   +16.53 |      -29.39
+  TBM + U12              |   263.05 |        0.07901 |               0.01550 |   +67.19 |      +30.32
+  NuFIT 6.0 NO+SK        |   212.00 |        0.07003 |               0.01950 |   +56.45 |      +16.58
+  ----------------------------------------------------------------------------------------------------------------
+  cross-check: the vacuum columns reproduce the 10D/P4-T1 values +29.39% (GR1+U12) and +16.58% (NuFIT 212 deg);
+  the matter potential shifts the CP asymmetry substantially at this baseline, so the DUNE kill-switch is evaluated
+  with the exact Hamiltonian rather than the vacuum formula. The two GR1+U12 branches give A_CP = +66.56% and the
+  CP-conjugate value, because flipping delta_CP -> 360-delta_CP flips the sign of J_CP.
+
+  (4) solar 8B adiabatic MSW survival vs SNO
+      P_ee = s13^4 + c13^4 sin^2 th12 = 0.000491 + 0.956191 x 0.3080 = 0.29500
+      SNO P_ee^obs = 0.317 +/- 0.018 -> pull = (0.29500 - 0.317)/0.018 = -1.22 sigma
+      high-energy MSW limit sin^2 th12 = 0.308 (NuFIT 6.0 NO); GR1 forbids a first-row texture zero, so the
+      survival probability is fixed once s12 and s13 are matched. The 1.2 sigma tension is not a GR1-specific defect.
+
+[Audit T2-4] Section 6 -- sharp/smooth dual-wall D_min, dual-wall UV feedback, exact g'_*(T') BBN curve
+
+  (1) 10C symmetric double-domain-wall caliper
+      eps_psi = hbar / tau(PSI/ILL 414 s) = 1.589884e-27 GeV
+      C1(M0, xi) = delta_1(D=12) exp(kappa_1 12), kappa_1 = -ln(1-M0), kappa_3 = 3 kappa_1
+  -------------------------------------------------------------------------------------
+  M0   | wall   | delta_1(D=12) | C1        | reference
+  -------------------------------------------------------------------------------------
+  0.80 | sharp  |     2.7525e-9 |    0.6720 | 10C-1 anchor 0.672
+  0.80 | smooth |     2.2611e-8 |    5.5204 | 10C-1 anchor 5.520
+  0.50 | sharp  |     1.1444e-4 |    0.4688 | 
+  0.50 | smooth |     1.9867e-4 |    0.8138 | 
+  -------------------------------------------------------------------------------------
+  => the M0 = 0.80 anchors C1 = 0.672 (sharp) and 5.520 (smooth) are reproduced by the transfer matrix;
+     the M0 = 0.50 prefactors are genuinely smaller (thicker wall, larger overlap), not rescaled by hand.
+
+      D_min = ln(E0 C1^3/eps_psi)/(3 kappa_1), L_min = kappa_SM D_min (canonical kappa_SM = 3.566)
+  ----------------------------------------------------------------------------------------------------------------
+  M0   | wall   | C1     | E0 source          | E0 (GeV)   | D_min  | L_min (lp)
+  ----------------------------------------------------------------------------------------------------------------
+  0.80 | sharp  | 0.6720 | hadronic 0.3 GeV   |  3.000e-1 |  12.28 |     43.8
+  0.80 | sharp  | 0.6720 | Planck M_lat_D6    |  3.424e18 |  21.37 |     76.2
+  0.80 | smooth | 5.5204 | hadronic 0.3 GeV   |  3.000e-1 |  13.59 |     48.5
+  0.80 | smooth | 5.5204 | Planck M_lat_D6    |  3.424e18 |  22.68 |     80.9
+  0.50 | sharp  | 0.4688 | hadronic 0.3 GeV   |  3.000e-1 |  28.00 |     99.9
+  0.50 | sharp  | 0.4688 | Planck M_lat_D6    |  3.424e18 |  49.10 |    175.1
+  0.50 | smooth | 0.8138 | hadronic 0.3 GeV   |  3.000e-1 |  28.80 |    102.7
+  0.50 | smooth | 0.8138 | Planck M_lat_D6    |  3.424e18 |  49.90 |    177.9
+  ----------------------------------------------------------------------------------------------------------------
+      smooth - sharp: +1.308 layers at M0 = 0.80, E0 = 0.3 GeV (+1.308 at the Planck E0) = 3 ln(5.520/0.672)/(3 kappa_1).
+
+      dual-wall UV feedback: N_eff = 2 x 272 = 544 -> kappa_SM^dual = 7.6565 -> M_lat^dual = 1.5946e18 GeV
+      E0 = M_lat^dual, M0 = 0.80, smooth wall: D_min = 22.522 layers -> shift = -0.158 layers vs the D6 Planck row
+      L_min = kappa_dual D_min = 172.4 lp (vs 80.9 lp for the D6 canonical row): the wall length nearly doubles
+      => the UV feedback moves the Planck-E0 layer bound by only -0.16 layers (a 0.7 percent effect), but rescales
+         L_min by kappa_dual/kappa_SM = 2.147; the layer count is UV-robust, the physical length is not.
+      fixed-anchor sensitivity (if C1 = 0.672/5.520 were applied to M0 = 0.50): D_min = 28.52 / 31.56 layers
+      instead of the transfer-matrix values 28.00 / 28.80; the audit keeps the M0-dependent prefactor.
+
+  (2) exact mirror Delta N_eff(T_vis, x) across e+e- annihilation
+      x = (s'/s)^(1/3) = T'_nu/T_nu, exactly equal to T'_gamma/T_gamma at high T and in the CMB era.
+      visible: g_s,vis = 2 + 3.5 I_s(m_e/T_vis); T_nu,vis = (g_s,vis/5.5)^(1/3) T_vis; T'_nu = x T_nu,vis;
+      mirror : T'_gamma solves (2 + 3.5 I_s(m_e/T'_gamma)) T'_gamma^3 = 5.5 T'_nu^3 (entropy conservation);
+      Delta N_eff = (3 + (4/7) g_e,p (5.5/g_s,p)^(4/3)) x^4, with g_e,p and g_s,p evaluated at T'_gamma.
+      I_FD, I_s are the exact Fermi-Dirac energy and entropy integrals (Simpson, 1200 nodes).
+      exact limits: high T -> 6.14286 x^4 | low T -> 7.40320 x^4 | mirror g'_*(T'->0) = 3.36264
+      (the old shortcut multiplied by (4/7)(11/4)^(4/3) = 2.20160 at every T_vis, implicitly assuming the visible
+       e+e- had already annihilated; at T_vis = 0.7 MeV, T_gamma/T_nu = (5.5/g_s,vis)^(1/3) = 1.012, not
+       (11/4)^(1/3) = 1.401, so the isothermal case x = 1 came out as 22.81 instead of the exact 6.2120)
+      [assert 1] CMB (x = 1.0): Delta N_eff = 7.4032047 vs 7.40320 -> PASS
+      [assert 2] T_vis = 10 MeV (x = 1.0): Delta N_eff = 6.143235 vs 6.14286 -> PASS
+      [assert 3] T_vis = 0.7 MeV (x = 1.0): Delta N_eff = 6.212042 vs ~6.16 (high-T limit 6.14286) -> PASS
+      [assert 4] T_vis = 0.7 MeV (x = 0.10): Delta N_eff = 7.286143e-4 vs 7.40320e-4 -> PASS
+  ---------------------------------------------------------------------------------------------------------
+  x = T'/T | T'_gamma | g_s,p  | DN_BBN(0.7) | DN_BBN(0.1) | DN_CMB   | Planck+BBN | CMB-S4
+  ---------------------------------------------------------------------------------------------------------
+    0.100 |   0.0920 | 2.3335 |     0.00073 |     0.00074 |   0.00074 | SAFE      | SAFE  
+    0.150 |   0.1285 | 2.8922 |     0.00357 |     0.00375 |   0.00375 | SAFE      | SAFE  
+    0.200 |   0.1624 | 3.4010 |     0.01098 |     0.01185 |   0.01185 | SAFE      | SAFE  
+    0.250 |   0.1954 | 3.8112 |     0.02622 |     0.02892 |   0.02892 | SAFE      | SAFE  
+    0.300 |   0.2283 | 4.1309 |     0.05347 |     0.05997 |   0.05997 | SAFE      | SAFE  
+    0.350 |   0.2612 | 4.3783 |     0.09781 |     0.11109 |   0.11109 | SAFE      | EXCL  
+    0.400 |   0.2943 | 4.5704 |     0.16523 |     0.18951 |   0.18952 | SAFE      | EXCL  
+    0.448 |   0.3262 | 4.7154 |     0.25807 |     0.29815 |   0.29822 | SAFE      | EXCL  
+    0.500 |   0.3609 | 4.8397 |     0.39788 |     0.46244 |   0.46270 | EXCLUDED  | EXCL  
+    0.600 |   0.4280 | 5.0117 |     0.81776 |     0.95741 |   0.95946 | EXCLUDED  | EXCL  
+    0.800 |   0.5635 | 5.2060 |     2.55821 |     3.00284 |   3.03235 | EXCLUDED  | EXCL  
+    1.000 |   0.7000 | 5.3054 |     6.21204 |     7.24132 |   7.40320 | EXCLUDED  | EXCL  
+  ---------------------------------------------------------------------------------------------------------
+  => as x -> 0 all three columns merge to 7.4032 x^4 (row x = 0.10 already gives 7.3e-4 for 7.4032e-4);
+     at x ~ 1 the isothermal case lands at 6.2120, between the high-T limit 6.14286 and the low-T 7.4032
+     (never 22.81). The high-T 6.14 x^4 slope is valid only for T_vis >> m_e.
+
+      exact x upper bounds (Delta N_eff from delta_neff_exact):
+        Planck + BBN (Delta N_eff < 0.30) at T_vis = 0.7 MeV (n-p freeze-out): x < 0.4654
+        Planck + BBN (Delta N_eff < 0.30) at T_vis = 0.1 MeV (nucleosynthesis): x < 0.4487
+        Planck + BBN (Delta N_eff < 0.30) at the CMB era:                      x < 0.4487
+        CMB-S4 (Delta N_eff < 0.06) at the CMB era:                            x < 0.3000
+      Paper 4 quotes T'/T < 0.448 (Planck+BBN) and a CMB-S4 window [0.300, 0.448]: the exact curve reproduces
+      both numbers at the late-time end (0.1 MeV / CMB), while the freeze-out evaluation is slightly weaker
+      because the visible e+e- have not yet annihilated at 0.7 MeV.
+
+======================================================================================================================
+[p4-t2] summary
+  [T2-1] chi_q,PS3^-1/M_P^4 = 0.019954 | m_phi = 1.6437e19 (SM) / 1.0589e19 (PS-3) GeV | LLR Gamma_ph/H0 > 13.647 (2 sigma) | dS q*/q0 = 1.1117
+  [T2-2] tau_p = 6.946e35 yr (regression PASS) | Dynkin scan M_GUT median 9.32e15 GeV, tau_p median 6.56e35 yr, Super-K 0.999 +/- 0.001 | N_g=5 kappa = 6.399, K_L exclusion 2058x
+  [T2-3] GR1-TM2 s12^2 = 0.282654, s23^2 in [0.4074,0.5926], delta(0.48867) = 276.91 deg (old 287.06 copy bug), chi2(+SK) = 12.74, chi2(no-SK) = 9.82; DUNE A_CP = +66.6%; solar pull = -1.22 sigma
+  [T2-4] C1 = 0.672/5.520 at M0=0.80; smooth D_min = 13.59/22.68 (E0 = 0.3 GeV/M_lat); smooth-sharp = +1.308 layers; dual-wall shift = -0.16 layers; exact mirror Delta N_eff = 6.1429 (high T) / 7.4032 (low T) x^4; x < 0.4654 (BBN 0.7 MeV), 0.4487 (nucleosynthesis/CMB), 0.3000 (CMB-S4)
+======================================================================================================================
+[p4-t2] COMPLETE, total wall time 0.83s

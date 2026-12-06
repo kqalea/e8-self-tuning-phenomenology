@@ -1,0 +1,83 @@
+\documentclass[border={6pt 6pt 14pt 14pt}]{standalone}
+\usepackage{amsmath,amssymb}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\definecolor{cE8}{RGB}{20,90,160}
+\definecolor{cZ3}{RGB}{190,60,40}
+\definecolor{cGr}{RGB}{30,130,80}
+\definecolor{cOr}{RGB}{200,120,20}
+\begin{document}
+\begin{tikzpicture}
+\begin{groupplot}[
+  group style={group size=2 by 1, horizontal sep=2.2cm},
+  width=7.2cm, height=5.8cm,
+  tick label style={font=\scriptsize}, label style={font=\small},
+  title style={font=\small},
+  legend style={font=\tiny, draw=gray!40, fill=white, fill opacity=0.95,
+                text opacity=1, cells={anchor=west}},
+  grid=major, grid style={gray!20},
+]
+\nextgroupplot[
+  title={(a) NuFIT~6.0 NO \texttt{+SK} (Angle~1)},
+  ybar=2pt, bar width=6.2pt,
+  symbolic x coords={GR2, TBM, GR1, HG, TM2, GR1hi},
+  xtick={GR2, TBM, GR1, HG, TM2, GR1hi},
+  xticklabels={GR2, TBM, GR1, HG, TM2, GR1 hi},
+  ylabel={$\Delta\chi^2$ (NO \texttt{+SK})},
+  enlarge x limits=0.14,
+  ymin=0, ymax=32.5,
+  legend pos=north west,
+]
+\addplot[fill=cE8!78, draw=cE8, thick] coordinates {
+  (GR2,4.26) (TBM,4.56) (GR1,5.27) (HG,5.30) (TM2,5.13) (GR1hi,24.20) };
+\addlegendentry{Strict bound (max-marg.)}
+\addplot[fill=cOr!55, draw=cOr, thick] coordinates {
+  (GR2,4.32) (TBM,5.06) (GR1,9.54) (HG,12.42) (TM2,12.75) (GR1hi,12.71) };
+\addlegendentry{Two-Piece Gauss approx.}
+\node[font=\tiny, anchor=south east, align=right, color=cZ3] at (rel axis cs:0.97,0.75)
+  {$\ge 24.2$\\($4.54\sigma$, 2-sided)};
+\node[font=\tiny, anchor=west, align=left, color=cE8] at (rel axis cs:0.03,0.52)
+  {4 groups: not excl.\\$\ge [4.26, 5.30]$};
+
+\nextgroupplot[
+  title={(b) \texttt{GR1} NLO allowed boxes ($U_{12}^\dagger U_{23}^\dagger U_{13}^\dagger$)},
+  xlabel={$\sin^2\theta_{23}$},
+  ylabel={CP phase $\delta_{\mathrm{CP}}$ [deg]},
+  xmin=0.422, xmax=0.562, ymin=162, ymax=342,
+  xtick={0.44,0.47,0.50,0.53,0.56},
+  ytick={180,210,240,270,300,330},
+  legend pos=south east,
+]
+% Loose <= 3.0 deg
+\draw[fill=black!8, draw=black!45, dotted, thick]
+  (axis cs:0.4352,257.7) rectangle (axis cs:0.5434,323.3);
+% Symmetric <= 2.3 deg
+\draw[fill=cOr!16, draw=cOr, dashed, thick]
+  (axis cs:0.4477,265.0) rectangle (axis cs:0.5305,312.9);
+% Strict <= 1.0 deg
+\draw[fill=cE8!18, draw=cE8, thick]
+  (axis cs:0.4708,277.4) rectangle (axis cs:0.5067,297.4);
+% CKM-like (eps23 <= 2.3, eps13 <= 0.2)
+\draw[fill=cGr!30, draw=cGr, thick]
+  (axis cs:0.4477,284.5) rectangle (axis cs:0.5297,289.9);
+% Legend proxies
+\addlegendimage{area legend, fill=cE8!18, draw=cE8, thick}
+\addlegendentry{Strict ($\varepsilon \le 1.0^\circ$)}
+\addlegendimage{area legend, fill=cGr!30, draw=cGr, thick}
+\addlegendentry{CKM-like ($2.3^\circ, 0.2^\circ$)}
+\addlegendimage{area legend, fill=cOr!16, draw=cOr, dashed, thick}
+\addlegendentry{Symm.~($\varepsilon \le 2.3^\circ$)}
+\addlegendimage{area legend, fill=black!8, draw=black!45, dotted, thick}
+\addlegendentry{Loose ($\varepsilon \le 3.0^\circ$)}
+% Pure U12 anchor
+\addplot[only marks, mark=*, mark size=2.3pt, color=cE8] coordinates { (0.4887,287.06) };
+\addlegendentry{Pure-$U_{12}$ anchor}
+% NuFIT 6.0 NO +SK 1-sigma cross
+\draw[cZ3, thick] (axis cs:0.457,212.0) -- (axis cs:0.487,212.0);
+\draw[cZ3, thick] (axis cs:0.470,171.0) -- (axis cs:0.470,238.0);
+\addplot[only marks, mark=square*, mark size=2.3pt, color=cZ3] coordinates { (0.470,212.0) };
+\addlegendentry{NuFIT~6.0 \texttt{+SK} ($1\sigma$)}
+\end{groupplot}
+\end{tikzpicture}
+\end{document}

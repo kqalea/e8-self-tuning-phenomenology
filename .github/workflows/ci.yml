@@ -1,0 +1,137 @@
+name: Paper 4 CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  paper4:
+    name: engines, provenance, formal
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Toolchain versions
+        run: |
+          rustc --version
+          python3 --version
+
+      - name: Compile P4-T1..T5 (rustc -O, 0 error / 0 warning, 0 CJK)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          for f in src/e8_paper4_t*.rs; do
+            name=$(basename "$f" .rs)
+            if ! rustc -O "$f" -o "build/$name" 2> "build/$name.stderr"; then
+              echo "::error::compilation failed for $name"
+              cat "build/$name.stderr"
+              exit 1
+            fi
+            if [ -s "build/$name.stderr" ]; then
+              echo "::error::$name emitted compiler diagnostics (warning or note):"
+              cat "build/$name.stderr"
+              exit 1
+            fi
+            echo "OK $name: 0 error / 0 warning"
+          done
+          python3 - <<'PY'
+          import glob, re, sys
+          cjk = re.compile("[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\uff00-\uffef]")
+          bad = []
+          for path in sorted(glob.glob("src/e8_paper4_t*.rs")):
+              if cjk.search(open(path, encoding="utf-8").read()):
+                  bad.append(path)
+          if bad:
+              print("::error::CJK characters found in " + ", ".join(bad))
+              sys.exit(1)
+          print("OK P4-T1..T5: 0 CJK characters")
+          PY
+
+      - name: Compile Phase 3.2 and Phase 6.2 (optional, warnings recorded)
+        shell: bash
+        run: |
+          set -euo pipefail
+          for f in src/e8_phase3_cosmology.rs src/e8_phase6_expanding_s3.rs; do
+            name=$(basename "$f" .rs)
+            if ! rustc -O "$f" -o "build/$name" 2> "build/$name.stderr"; then
+              echo "::error::compilation failed for $name"
+              cat "build/$name.stderr"
+              exit 1
+            fi
+            n_warn=$(grep -c 'warning:' "build/$name.stderr" || true)
+            echo "OK $name: 0 error, ${n_warn} warning line(s)"
+          done
+
+      - name: Run five P4 engines concurrently (< 2 s) and diff against archived logs
+        shell: bash
+        run: |
+          set -euo pipefail
+          names=(
+            paper4_t1_phenomenology_audits
+            paper4_t2_referee_audits
+            paper4_t3_v3_audits
+            paper4_t4_final_checks
+            paper4_t5_dual_referee_audits
+          )
+          start_ms=$(python3 -c 'import time; print(time.time_ns() // 1_000_000)')
+          pids=()
+          for n in "${names[@]}"; do
+            "build/e8_$n" > "build/$n.out" 2> "build/$n.err" &
+            pids+=("$!")
+          done
+          rc=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || rc=1
+          done
+          end_ms=$(python3 -c 'import time; print(time.time_ns() // 1_000_000)')
+          elapsed_ms=$((end_ms - start_ms))
+          echo "five-engine concurrent wall clock: ${elapsed_ms} ms"
+          if [ "$rc" -ne 0 ]; then
+            echo "::error::one or more P4 engines exited non-zero"
+            exit 1
+          fi
+          if [ "$elapsed_ms" -ge 2000 ]; then
+            echo "::error::engine budget exceeded (${elapsed_ms} ms >= 2000 ms)"
+            exit 1
+          fi
+          for n in "${names[@]}"; do
+            if [ -s "build/$n.err" ]; then
+              echo "::error::$n wrote to stderr"
+              cat "build/$n.err"
+              exit 1
+            fi
+            log="logs/${n#e8_}.log"
+            sed -E 's/(total wall time )[0-9.]+s/\1<T>s/' "build/$n.out" > "build/$n.norm"
+            sed -E 's/(total wall time )[0-9.]+s/\1<T>s/' "$log" > "build/$n.log.norm"
+            if ! diff -u "build/$n.log.norm" "build/$n.norm"; then
+              echo "::error::$n output does not match $log (after timing normalisation)"
+              exit 1
+            fi
+            echo "OK $n matches $log (timing line normalised)"
+          done
+
+      - name: Provenance checker (175 PASS / 0 FAIL / 16 log-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/verify_paper4_numbers.py | tee /tmp/p4_provenance.txt
+          grep -q 'manuscript: 844 lines | logs: 8 | checks: 191' /tmp/p4_provenance.txt
+          grep -q 'PASS 175 / FAIL 0 / log-only 16' /tmp/p4_provenance.txt
+          echo "OK: 191 checks, 175 PASS / 0 FAIL / 16 log-only"
+
+      - name: Lean static gate (0 sorry / 0 native_decide / 0 forbidden tokens)
+        shell: bash
+        run: |
+          set -euo pipefail
+          if grep -rnE '\b(sorry|native_decide)\b' formal --include='*.lean'; then
+            echo "::error::forbidden Lean token(s) found"
+            exit 1
+          fi
+          echo "OK: 0 sorry / 0 native_decide in formal/*.lean"
+          ./tools/verify_lean.sh --static

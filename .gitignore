@@ -1,0 +1,12 @@
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/figs/*.aux
+paper/figs/*.log
+paper/figs/*.out
+src/*.dSYM
+build/
+__pycache__/
+*.pyc
+.DS_Store

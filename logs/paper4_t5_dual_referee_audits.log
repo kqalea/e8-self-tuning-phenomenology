@@ -1,0 +1,219 @@
+======================================================================================================================
+Paper 4 (P4-T5) -- dual-referee final audits for the v5 revision
+Single file, std only; two-loop RGE / Dynkin thresholds from P4-T2, NuFIT 6.0 tables / PMNS algebra from P4-T3/T4.
+======================================================================================================================
+
+[Audit T5-1] Section 4 -- exact pi/4 d=6 proton decay, Aoki 2017 W0, physical thresholds
+  source: Hisano-Kobayashi-Nagata (2012) Eq. (24); Aoki et al. (2017) lattice W0 = -0.131(4)(13) GeV^2;
+          BChPT |alpha_H| = 0.012 GeV^3 (Aoki cross-check 0.0144 GeV^3); PS-3 two-loop baseline from P4-T2.
+  (1) exact d=6 width: Gamma = (m_p/(32 pi)) (1 - m_pi^2/m_p^2)^2 |W0|^2 A_L^2 (16 pi^2 alpha_GUT^2/M_GUT^4)
+      x [ A_SR^2 (1+|V_ud|^2)^2 + xi_L A_SL^2 ], A_SR = A_SL = 2, |W0| = (1+D+F)/(sqrt2 f_pi)|alpha_H|
+      total prefactor = (m_p/(32 pi))(16 pi^2)/(2 f_pi^2) = 4.3337460102e1 GeV^-1; (pi/4) m_p/f_pi^2 = 4.3337460102e1 GeV^-1 (ratio 1.000000000000)
+      P4-T4 Eq. (12) used (pi/8) m_p/f_pi^2 = 2.1668730051e1 GeV^-1; the corrected prefactor is exactly 2.000000000000 x that value -> the factor-2 bug is fixed
+
+      BChPT |W0| = (1 + 1.267)/(sqrt2 x 0.1304) x |alpha_H|: 0.012 -> 0.147516 GeV^2, 0.0144 -> 0.177020 GeV^2; Aoki 2017 |W0| = 0.131 GeV^2
+      brackets: minimal SU(5) xi_L = 1 -> 19.195427; degenerate SO(10) xi_L = (1+|V_ud|^2)^2 = 3.798857 -> 30.390855
+
+      PS-3 baseline: M_GUT = 9.3940e15 GeV, alpha_GUT^-1 = 41.406
+  ---------------------------------------------------------------------------------------------------------------
+  normalization                                                              | W0 (GeV^2) | tau_p (yr) | expected (yr)
+  ---------------------------------------------------------------------------------------------------------------
+  (1) Aoki 2017 W0 = -0.131 GeV^2, minimal SU(5)-like xi_L = 1               |   0.131000 |  3.8278e35 |   3.830e35
+  (2) Aoki 2017 W0 = -0.131 GeV^2, degenerate SO(10)-like xi_L = (1+|V_ud|^2)^2 |   0.131000 |  2.4177e35 |   2.420e35
+  (3) BChPT |alpha_H| = 0.012 GeV^3 (exact pi/4), minimal SU(5)-like         |   0.147516 |  3.0186e35 |   3.020e35
+  (4) BChPT |alpha_H| = 0.012 GeV^3 (exact pi/4), degenerate SO(10)-like     |   0.147516 |  1.9066e35 |   1.910e35
+        cross-check: Aoki 2017 BChPT |alpha_H| = 0.0144 GeV^3, minimal SU(5)-like |   0.177020 |  2.0963e35 | cross-check
+  ---------------------------------------------------------------------------------------------------------------
+      note: the P4-T4 numeric template (6.9462e35 yr) used A_SR^2 + A_SL^2 = 8 with |V_ud| -> 1 and no (1 - m_pi^2/m_p^2)^2
+      phase-space factor, so it is not directly comparable to the four exact values above (the exact bracket at xi_L = 1 is 19.1954 and
+      carries the (1 - m_pi^2/m_p^2)^2 = 0.9591 suppression; 6.9462e35 / 3.0186e35 = 2.301 = 19.1954/8 x 0.9591).
+      the four central values bracket 1.907e35 - 3.828e35 yr, i.e. only 1.47x - 2.95x above the Hyper-K 20-year
+      sensitivity 1.3e35 yr; the Aoki BChPT cross-check sits at 2.0963e35 yr (minimal SU(5)).
+
+      reference baseline: M_PS = 1.1122e11 GeV, M_GUT = 9.3940e15 GeV, alpha_GUT^-1 = 41.406, mismatch 1.736e-8
+[threshold self-check] exact Dynkin sums (Weinberg-Hall content, tol 1e-5)
+  Delta_R 9 rows   : sum b_1 = 5.200000 (5.200000) | sum b_3 = 3.000000 (3.000000) -> PASS
+  10_F per gen (4) : sum b_1 = 0.666667 | sum b_2 = 0.666667 | sum b_3 = 0.666667 (each 0.666667) -> PASS
+  78_H 9 rows      : sum b_4 = 2.000000 | sum b_2L = 2.000000 | sum b_2R = 2.000000 (each 2.000000) -> PASS
+  exact threshold content (per 1000-sample draw):
+    config A: M_PS 19 physical states (6 charged/colored Delta_R + 1 heavy Phi + 12 10_F), M_GUT 8 entries (X,Y fixed + 7 physical 78_H) -> 26 active mass ratios
+    config B: M_PS 22 states (9 Delta_R + 1 heavy Phi + 12 10_F), M_GUT 10 entries (X,Y fixed + 9 78_H) -> 31 active mass ratios (32 submultiplet entries; the (6,2,2) X,Y gauge pair is fixed at M_GUT and not sampled)
+    removed at M_PS: Delta_R(3,1,+2/3) [6 real], Delta_R(1,1,-1) [2 real], Delta_R(1,1,0) [1 real, b_i = 0]; sum b = (0.466667, 0.000000, 0.166667)
+    removed at M_GUT: 78_H (6,2,2) [eaten by the PS breaking], 78_H (1,1,1) [b_i = 0]; sum b = (0.666667, 1.000000, 1.000000)
+    config A residual Delta_R Dynkin sums: sum b_1 = 4.733333 (71/15), sum b_3 = 2.833333 (17/6)
+
+  (2) 1000-sample CRN threshold recomputation, fixed seed 0x503454325F544155
+      sample alpha_UV^-1(mu) = alpha_EFT^-1(mu) + (1/2 pi) sum_h b_i^(h) x_h, x_h = ln(M_h/mu) ~ U[-ln3, ln3]
+      CRN isolation: one common 32-uniform draw per sample in the full Config-B order (22 M_PS ratios, 9 M_GUT ratios, 1 me);
+      Config B uses all 31 ratios; Config A reuses the identical draws with x_h = 0.0 for the five removed rows
+      Delta_R(3,1,+2/3), Delta_R(1,1,-1), Delta_R(1,1,0) at M_PS and 78_H(6,2,2), 78_H(1,1,1) at M_GUT (no RNG draw is skipped).
+    CRN draw plan: config B 22 + 9 = 31 active ratios; config A 19 + 7 = 26 (five rows kept in the stream but zeroed)
+    CRN stream: 32 uniforms per sample (22 M_PS ratios + 9 M_GUT ratios + 1 me), identical for A and B
+    config A (5 rows zeroed, 19 + 7 active): valid roots 1000/1000 | PS-3 crossing e-folds [18.66, 22.00] (base 20.28)
+    config B (all 31 ratios): valid roots 1000/1000 | PS-3 crossing e-folds [18.61, 22.11] (base 20.28)
+    CRN identity check (first sample): Config B - Config A = sum(five removed rows) on the identical draws, max residual 1.2e-16
+
+    configuration A (physical heavy scalars; five removed rows zeroed at the identical draws) -- prior-predictive draws (flat heavy-mass ratios, not a posterior)
+  -----------------------------------------------------------------------------------------------------------
+  normalization                        | median tau_p (yr) | MC 1sigma | 95% prior-predictive spread (yr)
+  -----------------------------------------------------------------------------------------------------------------------
+  Aoki 2017 W0, minimal SU(5)          |         3.6953e35 |    4.52%  | [  4.2440e34,   2.8609e36]
+  Aoki 2017 W0, degenerate SO(10)      |         2.3340e35 |    4.52%  | [  2.6806e34,   1.8070e36]
+  BChPT 0.012, minimal SU(5)           |         2.9141e35 |    4.52%  | [  3.3469e34,   2.2561e36]
+  BChPT 0.012, degenerate SO(10)       |         1.8406e35 |    4.52%  | [  2.1139e34,   1.4250e36]
+  -----------------------------------------------------------------------------------------------------------------------
+  normalization                        | Super-K k/1000 [CP 95% CI %] | HK <1.3e35 k/1000 [CP 95% CI %] | HK [2.4e34,1.3e35) k/1000 [CP 95% CI %] | [2.4e34,1e36] k/1000 [CP 95% CI %]
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Aoki 2017 W0, minimal SU(5)          |  995/1000 [ 98.8371,  99.8375] |  190/1000 [ 16.6127,  21.5714] |  185/1000 [ 16.1389,  21.0481] |  807/1000 [ 78.1150,  83.1028]
+  Aoki 2017 W0, degenerate SO(10)      |  983/1000 [ 97.2921,  99.0066] |  296/1000 [ 26.7842,  32.5364] |  279/1000 [ 25.1386,  30.7921] |  899/1000 [ 87.8633,  91.6980]
+  BChPT 0.012, minimal SU(5)           |  991/1000 [ 98.2984,  99.5877] |  241/1000 [ 21.4786,  26.8748] |  232/1000 [ 20.6158,  25.9430] |  864/1000 [ 84.1181,  88.4650]
+  BChPT 0.012, degenerate SO(10)       |  963/1000 [ 94.9359,  97.3817] |  372/1000 [ 34.1957,  40.2799] |  335/1000 [ 30.5768,  36.5207] |  910/1000 [ 89.0533,  92.7010]
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+    configuration B (original P4-T2/T4 multiplet list; exact regression stream) -- prior-predictive draws (flat heavy-mass ratios, not a posterior)
+  -----------------------------------------------------------------------------------------------------------
+  normalization                        | median tau_p (yr) | MC 1sigma | 95% prior-predictive spread (yr)
+  -----------------------------------------------------------------------------------------------------------------------
+  Aoki 2017 W0, minimal SU(5)          |         3.6132e35 |    4.25%  | [  4.1599e34,   3.1369e36]
+  Aoki 2017 W0, degenerate SO(10)      |         2.2821e35 |    4.25%  | [  2.6275e34,   1.9813e36]
+  BChPT 0.012, minimal SU(5)           |         2.8494e35 |    4.25%  | [  3.2805e34,   2.4738e36]
+  BChPT 0.012, degenerate SO(10)       |         1.7997e35 |    4.25%  | [  2.0721e34,   1.5625e36]
+  -----------------------------------------------------------------------------------------------------------------------
+  normalization                        | Super-K k/1000 [CP 95% CI %] | HK <1.3e35 k/1000 [CP 95% CI %] | HK [2.4e34,1.3e35) k/1000 [CP 95% CI %] | [2.4e34,1e36] k/1000 [CP 95% CI %]
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  Aoki 2017 W0, minimal SU(5)          |  995/1000 [ 98.8371,  99.8375] |  188/1000 [ 16.4231,  21.3622] |  183/1000 [ 15.9496,  20.8387] |  813/1000 [ 78.7425,  83.6717]
+  Aoki 2017 W0, degenerate SO(10)      |  980/1000 [ 96.9280,  98.7742] |  312/1000 [ 28.3373,  34.1738] |  292/1000 [ 26.3966,  32.1264] |  892/1000 [ 87.1096,  91.0561]
+  BChPT 0.012, minimal SU(5)           |  989/1000 [ 98.0403,  99.4496] |  245/1000 [ 21.8626,  27.2884] |  234/1000 [ 20.8074,  26.1502] |  853/1000 [ 82.9516,  87.4383]
+  BChPT 0.012, degenerate SO(10)       |  964/1000 [ 95.0507,  97.4661] |  374/1000 [ 34.3919,  40.4825] |  338/1000 [ 30.8695,  36.8262] |  902/1000 [ 88.1872,  91.9722]
+  ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+  (3) explicit hadronic matrix element draw: me ~ U[0.9, 1.1] per sample, tau_p -> tau_p/me^2
+  --------------------------------------------------------------------------------------------------------
+      quantity                       | Aoki W0 minimal SU(5), config A
+  --------------------------------------------------------------------------------------------------------
+      median with me (yr)            | 3.6953e35
+      median without me (yr)         | 3.7711e35
+      95% band with me (yr)          | [4.2440e34, 2.8609e36]  width 1.8287 dex
+      95% band without me (yr)       | [4.2382e34, 2.9042e36]  width 1.8358 dex
+  --------------------------------------------------------------------------------------------------------
+      sampled me: median 1.004394, mean 1.004578 (1/me^2 median 0.991553); full support [0.900000, 1.100000] -> [0.81, 1.21] in me^2
+      the me draw is a pure multiplicative factor: it changes the 95% band width by -0.0071 dex (sampling noise; the 10% me prior is negligible against the 1.84 dex threshold spread)
+      and moves the 1000-sample median by -2.01%, a rank-noise effect (median 1/me^2 = 0.991553); the no-me numbers are the pure-threshold reference.
+
+  (4) P4-T2/T4 pipeline regression (configuration B, legacy template formula)
+      median 6.5568e35 yr (P4-T2/T4 6.5568e35), 95% band [7.5490e34, 5.6925e36] yr (P4-T2/T4 [7.5490e34, 5.6925e36])
+      Super-K 999/1000 (P4-T2/T4 999/1000), window 636/1000 (P4-T2/T4 636/1000); the identical counts prove that the CRN stream reduces to the P4-T2 seed stream for Config B
+
+  (5) CRN pure-Goldstone A/B ratio (identical 32-uniform draws; only the five removed rows are zeroed)
+  ----------------------------------------------------------------------------------------------------------------------
+  normalization                        | median A (yr) | median B (yr) | A/B ratio | per-sample ratio median +- 1sigma | A/B shift
+  ----------------------------------------------------------------------------------------------------------------------
+  Aoki 2017 W0, minimal SU(5)          |     3.6953e35 |     3.6132e35 |  1.022735 |   1.014615 +-  1.11% |   +1.46%
+  Aoki 2017 W0, degenerate SO(10)      |     2.3340e35 |     2.2821e35 |  1.022735 |   1.014615 +-  1.11% |   +1.46%
+  BChPT 0.012, minimal SU(5)           |     2.9141e35 |     2.8494e35 |  1.022735 |   1.014615 +-  1.11% |   +1.46%
+  BChPT 0.012, degenerate SO(10)       |     1.8406e35 |     1.7997e35 |  1.022735 |   1.014615 +-  1.11% |   +1.46%
+  ----------------------------------------------------------------------------------------------------------------------
+      CRN pure-Goldstone A/B ratio = 1.022735 (per-sample median 1.014615 +- 1.1102%, i.e. +1.46% at 1.3 sigma paired)
+      the five removed rows belong to the 33 eaten real Goldstone directions (9 at M_PS + 24 at M_GUT); they carry
+      b = (0.466667, 0, 0.166667) at M_PS and (0.666667, 1, 1) at M_GUT. At fixed draws their removal changes the four medians by the
+      common factor 1.022735 (ratio of medians; per-sample median 1.014615) and moves the Super-K / HK-window counts by at most 3 / 13 per 1000;
+      the log-band width changes by at most 0.049 dex. This is a pure content measurement: the previous non-CRN A/B comparison (+12.41%) was
+      dominated by the RNG-stream offset, whereas the CRN paired shift is only +1.46% (1.3 sigma), i.e. numerically small as expected.
+
+[Audit T5-2] Section 5 -- generalized NLO charged-lepton scan
+  ansatz: U_PMNS = U12^dag(theta_e, psi) U23^dag(eps23, phi23) U13^dag(eps13, phi13) U_GR1 (exact 3x3 complex matrices)
+  at every point (theta_e, psi) is re-solved so that s13^2 = 0.02215 and s12^2 = 0.3080 exactly; U_GR1 is the A5 golden-ratio
+  LO matrix (tan theta12 = 1/phi, theta13 = 0, theta23 = 45 deg). Branch: J_CP < 0 (the GR1+U12 lower branch, delta ~ 287 deg).
+  embedded NuFIT 6.0 grids: s12^2 133 / s13^2 102 / s23^2 101 / dCP 73 nodes, 2D 7373 nodes; chi^2 zeros 0.000000 (+SK) and 0.591255 (no-SK)
+  eps = 0 anchor: theta_e = 0.21206149 rad (12.1502 deg), psi = 1.40870898 rad; s12^2 = 0.308000, s13^2 = 0.022150, s23^2 = 0.488674, delta = 287.0602 deg, cos delta = 0.293377, J = -3.210721e-2
+
+  (1) baseline eps23 table (eps13 = 0, phi23 = phi13 = 0, both signs of eps23)
+  --------------------------------------------------------------------------------------------------------------------------------------------------
+  eps23 (deg) | s12^2    | s13^2    | s23^2    | delta lower (deg) | delta upper (deg) | J_CP       | bound +SK | bound no-SK
+  --------------------------------------------------------------------------------------------------------------------------------------------------
+        +0.0 | 0.308000 | 0.022150 | 0.488674 |          287.0602 |           72.9398 |  -0.032107 |    5.2749 |      7.7545
+        +0.3 | 0.308000 | 0.022150 | 0.494029 |          287.1616 |           72.8384 |  -0.032096 |    6.1447 |      8.6574
+        -0.3 | 0.308000 | 0.022150 | 0.483320 |          286.9609 |           73.0391 |  -0.032115 |    4.4290 |      6.8323
+        +1.0 | 0.308000 | 0.022150 | 0.506519 |          287.4063 |           72.5937 |  -0.032053 |    7.8673 |     10.3971
+        -1.0 | 0.308000 | 0.022150 | 0.470829 |          286.7367 |           73.2633 |  -0.032116 |    2.9951 |      4.9856
+        +1.4 | 0.308000 | 0.022150 | 0.513652 |          287.5512 |           72.4488 |  -0.032018 |    8.5453 |     10.9926
+        -1.4 | 0.308000 | 0.022150 | 0.463696 |          286.6134 |           73.3866 |  -0.032106 |    2.8281 |      4.4018
+        +2.3 | 0.308000 | 0.022150 | 0.529682 |          287.8914 |           72.1086 |  -0.031913 |    9.1493 |     11.1897
+        -2.3 | 0.308000 | 0.022150 | 0.447666 |          286.3484 |           73.6516 |  -0.032058 |    5.2571 |      5.1663
+        +3.0 | 0.308000 | 0.022150 | 0.542122 |          288.1699 |           71.8301 |  -0.031805 |    9.2440 |     10.7362
+        -3.0 | 0.308000 | 0.022150 | 0.435226 |          286.1540 |           73.8460 |  -0.031995 |   10.6214 |      8.3517
+  --------------------------------------------------------------------------------------------------------------------------------------------------
+    coarse interior cross-check: 7 x 7 eps nodes x 24 x 24 phases = 28224 solves (15.0 deg phase step); failures = 0
+
+  (2) refined lower-branch boxes and upper-branch minimum (5 deg boundary scan: 72 x 72 = 5184 phase points per eps pair)
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  envelope                          | eps pairs | phase points | sin^2 theta23 box | delta_CP box (deg) | lower bound range | upper min | p (2 dof) | Z_two | Z_one
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  strict eps23, eps13 <= 1.0 deg    |        12 |        62208 | [0.470829, 0.506672] | [ 277.354,  297.426] | [  2.847,   7.898] |   21.5333 |  2.109e-5 | 4.253 | 4.095
+  CKM-like eps23<=2.3, eps13<=0.2   |        12 |        62208 | [0.447666, 0.529688] | [ 284.504,  289.911] | [  2.763,   9.162] |   18.9647 |  7.618e-5 | 3.956 | 3.787
+  symmetric eps23, eps13 <= 2.3 deg |        20 |       103680 | [0.447666, 0.530471] | [ 265.007,  312.926] | [  2.285,   9.166] |   16.2795 |  2.917e-4 | 3.623 | 3.439
+  loose eps23, eps13 <= 3.0 deg     |        24 |       124416 | [0.435226, 0.543446] | [ 257.739,  323.259] | [  1.997,  11.104] |   13.1848 |  1.371e-3 | 3.201 | 2.995
+  ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+  the s23^2 box maxima are attained on the outer corners (eps23, eps13) = (1.0,1.0), (2.3,0.2), (2.3,2.3), (3.0,3.0) of the four envelopes:
+    strict eps23, eps13 <= 1.0 deg    s23^2 max 0.506672 at (1.0, 1.0, 0.0, 270.0); delta_CP min/max at phi13 = 180.0 / 0.0 deg
+    CKM-like eps23<=2.3, eps13<=0.2   s23^2 max 0.529688 at (2.3, 0.2, 0.0, 30.0); delta_CP min/max at phi13 = 180.0 / 0.0 deg
+    symmetric eps23, eps13 <= 2.3 deg s23^2 max 0.530471 at (2.3, 2.3, 0.0, 80.0); delta_CP min/max at phi13 = 180.0 / 0.0 deg
+    loose eps23, eps13 <= 3.0 deg     s23^2 max 0.543446 at (3.0, 3.0, 0.0, 20.0); delta_CP min/max at phi13 = 180.0 / 0.0 deg
+  at those corners s23^2 is almost phi13-independent, so the listed phi13 is a representative maximizer (e.g. 270, 30, 80, 20 deg),
+  not a unique point, and it is not restricted to 0/180 deg; the delta_CP box extrema sit at phi13 = 0 and 180 deg. The old remark that
+  every extremal point sits on a 0 or 180 deg phase node was therefore wrong for phi13, and the 5 deg scan is the one to quote.
+  boundary set per envelope: the outer corner, the single-axis edges (e,0)/(0,e), and the far edges (eps_max,e)/(e,eps_max)
+  on the declared eps grid {0, 0.2, 0.3, 1.0, 1.4, 2.3, 3.0} deg; the interior is covered by the 15 deg cross-check below.
+  p is the 2-dof chi^2 tail p = exp(-Delta chi^2/2); Z_two solves 2Q(Z) = p, Z_one solves Q(Z) = p.
+  cross-check: the coarse 15 deg full-grid scan (7 x 7 eps pairs, 24 x 24 phases, 28224 grid points) reproduces every refined box and upper minimum to < 1e-6.
+
+  upper-branch minimum over eps <= 3 deg: bound = 13.1848 at (eps23, eps13, phi23, phi13) = (3.0, 3.0, 0.0, 0.0) deg, delta_CP = 36.741 deg -> p = 1.3707e-3, Z_two = 3.201, Z_one = 2.995
+  reading: the P4-T4 upper-branch exclusion (Delta chi^2 >= 24.20, 4.54 sigma two-sided) is robust only inside the strict 1 deg
+  envelope (4.25 sigma); it degrades to 3.96 sigma for the CKM-like envelope and to 3.20 sigma at the loose 3 deg edge. The lower-branch
+  boxes overlap the NuFIT 6.0 preferred region: the largest lower bound anywhere in eps <= 3 deg is 11.1040 (2.89 sigma two-sided at 2 dof, p = 3.88e-3), so no NLO point is excluded at the 4 sigma level by the strict bound alone.
+
+  (2b) work-order benchmark check: the work order quotes the CKM-like point (sin^2 theta23, delta_CP) = (0.530, 305.5 deg).
+       pure eps23 = 2.3 deg ray (eps13 = 0, zero phases): s23^2 = 0.529682, delta_CP = 287.8914 deg; s23^2 reproduces 0.530 but delta_CP sits 17.61 deg below 305.5
+       symmetric-envelope corner (eps23, eps13, phi23, phi13) = (2.3, 2.3, 0, 42) deg: s23^2 = 0.530471, delta_CP = 305.6204 deg
+       residuals against (0.530, 305.5): |Delta s23^2| = 4.71e-4, |Delta delta_CP| = 0.1204 deg -> the quoted pair is the eps <= 2.3 deg envelope corner, not the pure eps23 ray
+       the corner s23^2 = 0.530471 is also the exact maximum of the symmetric eps <= 2.3 deg box (table above), so both entries of the quoted benchmark are reproduced.
+
+  (3) GR1-TM2 s12^2 invariance under eps23 and sensitivity to eps13
+       anchor: s12^2 = 0.282654 (1-param TM2), cos delta = 0.120250, delta = 276.9065 deg, J = -3.251971e-2; inversion x_back = 0.488670 vs s23^2 = 0.488670
+       eps23 in [-3, 3] deg x 24 phases: max |Delta s12^2| = 1.110e-16 (first row untouched by U23^dag; exact invariance), s23^2 spans [0.436481, 0.540983]
+       eps13 <= 0.2 deg: max |Delta s12^2| = 2.225e-3 -> s12^2 = 0.284879; eps13 <= 1.0 deg: max |Delta s12^2| = 1.117e-2 -> s12^2 = 0.293828
+       JUNO 5-sigma band sin^2 theta12 in [0.2727, 0.2927] (sigma = 0.0020): the TM2 value 0.282654 sits inside; the eps13 <= 0.2 deg edge 0.284879 also sits inside,
+       while the eps13 = 1 deg edge 0.293828 exceeds the upper band edge by 1.13e-3; the 0.308 benchmark nevertheless remains (0.3080 - 0.2938)/0.0020 = 7.1 sigma away,
+       so the JUNO falsification of the TM2 value is robust across the whole NLO envelope (the band edge is crossed only near eps13 ~ 0.9 deg).
+
+[Audit T5-3] Section 3 -- Einstein-frame minimum and the exact 2-dof tail
+  (1) Weyl-invariant potential minimum at q*/q0 = 1.1117 (raw Delta V = +0.5)
+      K(q*)^2 = (q*/q0)^(4/3) = 1.1516401769
+      Jordan frame  rho_vac(q*)/Delta V = 1.0700 (rho_vac = 0.535000 in raw units)
+      Einstein frame U_E(q*) = rho_vac/K^2 = 0.4645548243 ; U_E(q*)/Delta V = 0.9291096486 -> 0.9291 (the physically meaningful Weyl-invariant value)
+      the gravitational coupling therefore offsets only 7.0890% of the raw potential, whereas the withdrawn Jordan-frame reading
+      rho_vac/Delta V = 1.0700 would (incorrectly) suggest a 7.0000% enhancement; the Weyl-invariant Einstein-frame value 0.9291 is the one to quote.
+
+  (2) GR1+U12 upper branch (s23^2 = 0.488674132, delta_CP = 72.9398 deg), official NuFIT 6.0 NO +SK 2D marginal:
+      Delta chi^2 (strict max-of-marginals) = 24.199957 [1D s12^2 0.002017, 1D s13^2 0.001180, 2D (s23^2,dCP) 24.199957]
+      p (2 dof) = exp(-Delta chi^2/2) = 5.559633e-6
+      two-sided Gaussian equivalent Z_two = 4.542480 sigma (solves 2Q(Z) = p); one-sided Z_one = 4.394178 sigma (solves Q(Z) = p)
+      the paper must state which convention is used: 4.542 sigma is two-sided, 4.394 sigma is one-sided; both refer to the same p.
+      delta_CP +-5 deg grid-step sensitivity of the 2D (s23^2, dCP) marginal at s23^2 = 0.488674132:
+  --------------------------------------------------------------------------------------------------------------------------------------------------------
+  delta_CP (deg) | Dchi2_1D(s12^2) | Dchi2_1D(s13^2) | Dchi2_1D(s23^2) | Dchi2_1D(dCP) | Dchi2_2D | max-of-marginals | p (2 dof) | Z_two | Z_one
+  --------------------------------------------------------------------------------------------------------------------------------------------------------
+          67.940 |          0.0020 |          0.0012 |          1.0805 |       15.0621 |  23.6365 |          23.6365 |  7.369e-6 | 4.483 | 4.333
+          72.940 |          0.0020 |          0.0012 |          1.0805 |       15.1414 |  24.2000 |          24.2000 |  5.560e-6 | 4.542 | 4.394
+          77.940 |          0.0020 |          0.0012 |          1.0805 |       15.0852 |  24.5408 |          24.5408 |  4.688e-6 | 4.578 | 4.431
+  --------------------------------------------------------------------------------------------------------------------------------------------------------
+      the -5 / +5 deg shifts move Delta chi^2 by -0.5635 / +0.3409 and Z_two by -0.060 / +0.036 sigma, so the two-sided 4.48-4.58 sigma
+      exclusion band is stable across the whole +-5 deg grid step (one-sided 4.33-4.43 sigma).
+
+======================================================================================================================
+[p4-t5] summary
+  [T5-1] central Aoki SU5 3.8278e35, Aoki SO10 2.4177e35, BChPT SU5 3.0186e35, BChPT SO10 1.9066e35 yr (prefactor (pi/4) m_p/f_pi^2 = 2x P4-T4); A: Aoki SU5 3.6953e35/SO10 2.3340e35, BChPT SU5 2.9141e35/SO10 1.8406e35 yr; Super-K 995/983/991/963; HK<1.3e35 190/296/241/372 (per 1000); B: Aoki SU5 3.6132e35/SO10 2.2821e35, BChPT SU5 2.8494e35/SO10 1.7997e35 yr; 26 vs 31 active ratios; CRN A/B ratio of medians 1.022735 (per-sample median 1.014615, +1.46% at 1.3 sigma; common to all four normalizations)
+  [T5-2] baseline eps23=2.3: (0.529682, 287.891); strict box s23 [0.470829, 0.506672] dCP [277.354, 297.426]; CKM box s23 [0.447666, 0.529688] dCP [284.504, 289.911]; symmetric 2.3 s23 [0.447666, 0.530471] dCP [265.007, 312.926]; loose 3 s23 [0.435226, 0.543446] dCP [257.739, 323.259]; upper min 13.1848 (3.201 sigma two-sided); TM2 ds12(eps23)=0, ds12(eps13<=1 deg)=1.117e-2; benchmark (0.530, 305.5) = corner (0.530471, 305.620)
+  [T5-3] K^2 = 1.151640, Jordan rho_vac/Delta V = 1.0700, Einstein U_E/Delta V = 0.929110 (only 7.0890% offset); upper branch Delta chi^2 = 24.2000, p = 5.5596e-6, Z_two = 4.542, Z_one = 4.394; +-5 deg -> Delta chi^2 23.636/24.541, Z_two 4.483/4.578
+======================================================================================================================
+[p4-t5] COMPLETE, total wall time 0.408s
