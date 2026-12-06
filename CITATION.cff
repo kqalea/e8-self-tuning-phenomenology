@@ -10,6 +10,7 @@ authors:
     email: "dev@jecision.com"
 url: "https://github.com/kqalea/e8-self-tuning-phenomenology"
 repository-code: "https://github.com/kqalea/e8-self-tuning-phenomenology"
+doi: "10.5281/zenodo.24889293"
 version: "1.0.0"
 date-released: "2026-12-06"
 license: MIT

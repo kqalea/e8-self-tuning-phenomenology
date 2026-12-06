@@ -1,6 +1,7 @@
 # e8-self-tuning-phenomenology
 
 [![CI](https://github.com/kqalea/e8-self-tuning-phenomenology/actions/workflows/ci.yml/badge.svg)](https://github.com/kqalea/e8-self-tuning-phenomenology/actions/workflows/ci.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889293.svg)](https://doi.org/10.5281/zenodo.24889293)
 
 Seven dependency-free Rust engines that audit the low-energy phenomenology of a
 cut-and-project **E8 → H3** boundary: canonical vacuum stiffness and its cosmological
@@ -13,8 +14,7 @@ E6 Pati–Salam Unification, Internal A5⊥ Mixing, and Mirror-Wall Constraints 
 Cut-and-Project E8 Boundary Conditions* (23-page manuscript in
 [`paper/paper_4.pdf`](paper/paper_4.pdf)).
 
-**Review status**: dual AI accept (Qwen R5 Accept, Gemini R2 Accept). **DOI**: none yet —
-the DOI is minted with the `v1.0.0` release, so there is deliberately no DOI badge.
+**Review status**: dual AI accept (Qwen R5 Accept, Gemini R2 Accept). **DOI**: [`10.5281/zenodo.24889293`](https://doi.org/10.5281/zenodo.24889293) (all versions [`10.5281/zenodo.24889292`](https://doi.org/10.5281/zenodo.24889292)).
 
 ## Why an E8 boundary
 
@@ -115,8 +115,7 @@ See [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE),
 [`LICENSE-CC-BY-4.0.txt`](LICENSE-CC-BY-4.0.txt) and [`LICENSING.md`](LICENSING.md).
 
 Author: Yen-Fu Chen (ORCID [0009-0007-5349-6846](https://orcid.org/0009-0007-5349-6846),
-`dev@jecision.com`). No Zenodo DOI exists yet; cite the repository and the manuscript
-until the `v1.0.0` archive is published.
+`dev@jecision.com`). Archived at Zenodo: version DOI [`10.5281/zenodo.24889293`](https://doi.org/10.5281/zenodo.24889293), concept DOI `10.5281/zenodo.24889292`.
 
 ```bibtex
 @article{chen_paper4_2026,
@@ -124,7 +123,7 @@ until the `v1.0.0` archive is published.
   title  = {Phenomenological Benchmarks, Vacuum Stiffness Bounds, E6 Pati--Salam Unification,
             Internal A5-perp Mixing, and Mirror-Wall Constraints under Cut-and-Project E8 Boundary Conditions},
   year   = {2026},
-  note   = {Paper 4 v1.0.0; Zenodo DOI pending},
+  doi    = {10.5281/zenodo.24889293},
   url    = {https://github.com/kqalea/e8-self-tuning-phenomenology}
 }
 ```
