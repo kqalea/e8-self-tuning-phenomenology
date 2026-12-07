@@ -10,7 +10,11 @@ authors:
     email: "dev@jecision.com"
 url: "https://github.com/kqalea/e8-self-tuning-phenomenology"
 repository-code: "https://github.com/kqalea/e8-self-tuning-phenomenology"
-doi: "10.5281/zenodo.24889293"
+doi: "10.5281/zenodo.24889292"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24889293"
+    description: "Version DOI (this release)"
 version: "1.0.0"
 date-released: "2026-12-06"
 license: MIT
@@ -24,3 +28,12 @@ keywords:
   - neutrino mixing
   - mirror fermions
   - Lean 4
+preferred-citation:
+  type: article
+  title: "Phenomenological Benchmarks, Vacuum Stiffness Bounds, E6 Pati-Salam Unification, Internal A5-perp Mixing, and Mirror-Wall Constraints under Cut-and-Project E8 Boundary Conditions"
+  authors:
+    - family-names: "Chen"
+      given-names: "Yen-Fu"
+      orcid: "https://orcid.org/0009-0007-5349-6846"
+  year: 2026
+  notes: "Preprint archived in paper/paper_4.pdf"

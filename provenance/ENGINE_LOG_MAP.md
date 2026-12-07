@@ -34,7 +34,7 @@ rustc -O src/e8_paper4_t5_dual_referee_audits.rs -o /tmp/p4t5
 /tmp/p4t5 > /tmp/p4t5.out
 
 # Planck 2018 PR3 FITS blind test (map not redistributed; public Planck Legacy Archive)
-/tmp/e8_phase3_cosmology --planck-fits data/COM_CMB_IQU-smica-nosz_2048_R3.00.full.fits \
+/tmp/e8_phase3_cosmology --planck-fits data/COM_CMB_IQU-smica-nosz_2048_R3.00_full.fits \
   > /tmp/phase3_planck_fits.out
 ```
 

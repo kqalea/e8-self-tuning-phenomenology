@@ -8,8 +8,8 @@ the full `E8Core` import chain of the *E8 Planck-lattice emergent universe* prog
 | Module | Theorems | Content |
 |---|---:|---|
 | `E8Core/Link6_AxiomIVSelfTuning.lean` | 13 | Vacuum sign for $N_F \le N_B$, unique condensation at $q_0$, $\chi_q^{-1}(q_0) > 0$, exact spinodal ratio $64/125$, Jordan–Einstein constraint |
-| `E8Core/Link7_PS3Generation.lean` | 24 | Exact SM 1- and 2-loop Machacek–Vaughn matrices, \texttt{PS-3} $b_{422}$, real dof counts, symbolic generation inequalities |
-| `E8Core/Link8_A5AndDualWall.lean` | 24 | Neutral-sector algebra, $\mathbb{Z}_3$ center-sum rules, UCN kick/drift invariance, exact $A_5$ \texttt{GR1} generator algebra ($\tan\theta_{12} = \phi^{-1}$) |
+| `E8Core/Link7_PS3Generation.lean` | 24 | Exact SM 1- and 2-loop Machacek–Vaughn matrices, `PS-3` $b_{422}$, real dof counts, symbolic generation inequalities |
+| `E8Core/Link8_A5AndDualWall.lean` | 24 | Neutral-sector algebra, $\mathbb{Z}_3$ center-sum rules, UCN kick/drift invariance, exact $A_5$ `GR1` generator algebra ($\tan\theta_{12} = \phi^{-1}$) |
 | `E8Core/LogBridge.lean` | 13 | Certified rational interval brackets used by the Rust audits |
 
 The full chain also includes `Link1`–`Link5`, `Rings/GoldenInt.lean`, `Audit.lean`

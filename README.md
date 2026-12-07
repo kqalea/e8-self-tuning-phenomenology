@@ -1,7 +1,7 @@
 # e8-self-tuning-phenomenology
 
 [![CI](https://github.com/kqalea/e8-self-tuning-phenomenology/actions/workflows/ci.yml/badge.svg)](https://github.com/kqalea/e8-self-tuning-phenomenology/actions/workflows/ci.yml)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889293.svg)](https://doi.org/10.5281/zenodo.24889293)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24889292.svg)](https://doi.org/10.5281/zenodo.24889292)
 
 Seven dependency-free Rust engines that audit the low-energy phenomenology of a
 cut-and-project **E8 → H3** boundary: canonical vacuum stiffness and its cosmological
@@ -14,7 +14,7 @@ E6 Pati–Salam Unification, Internal A5⊥ Mixing, and Mirror-Wall Constraints 
 Cut-and-Project E8 Boundary Conditions* (23-page manuscript in
 [`paper/paper_4.pdf`](paper/paper_4.pdf)).
 
-**Review status**: dual AI accept (Qwen R5 Accept, Gemini R2 Accept). **DOI**: [`10.5281/zenodo.24889293`](https://doi.org/10.5281/zenodo.24889293) (all versions [`10.5281/zenodo.24889292`](https://doi.org/10.5281/zenodo.24889292)).
+**Preprint archived on Zenodo**: concept DOI [`10.5281/zenodo.24889292`](https://doi.org/10.5281/zenodo.24889292) (this release: version DOI `10.5281/zenodo.24889293`).
 
 ## Why an E8 boundary
 
@@ -63,10 +63,10 @@ emits two unused-variable warnings, which CI records but does not fail.
 | Planck 2018 TT blind null | `χ²_7 = 4.33`, `p_MC = 0.751 ± 0.014`, `Z_15 = +0.33σ` (315 modes) | `phase3_planck_fits.log` |
 | canonical `D_6` vacuum cutoff | `κ_SM = 3.566`, `M_lat = 3.424e18 GeV` | `paper4_t1_phenomenology_audits.log` |
 | comoving fixed-vertex dilution | excluded by LLR at `919×`; spinodal at `a_spin/a_0 = 5/4` (`Δa/a_0 = +25%`) | `paper4_t1`, `paper4_t3` |
-| `PS-3` two-loop unification | `M_PS = 1.11e11 GeV`, `M_GUT = 9.39e15 GeV`, `α_GUT^-1 = 41.4` | `paper4_t4_final_checks.log` |
+| `PS-3` two-loop unification | `M_PS = 1.11e11 GeV`, `M_GUT = 9.39e15 GeV`, `α_GUT^-1 = 41.4` | `paper4_t1_phenomenology_audits.log`, `paper4_t4_final_checks.log` |
 | `d = 6` proton lifetime | `3.83/2.42e35 yr` (Aoki 2017) or `3.02/1.91e35 yr` (BChPT); Super-K survival `963–995/1000` | `paper4_t5_dual_referee_audits.log` |
-| pure-`U_12` `GR1` upper branch | `72.9°`, excluded at `Δχ² = 24.20` (`4.54σ` two-sided, `4.39σ` one-sided) | `paper4_t5_dual_referee_audits.log` |
-| cold mirror wall | `x < 0.4654` (0.7 MeV), `< 0.4487` (CMB), `< 0.3000` (CMB-S4); `D > 12.3–22.7` layers | `paper4_t4`, `paper4_t5` |
+| pure-`U_12` `GR1` upper branch | `72.9°`, excluded at `Δχ² ≥ 24.20` (`4.54σ` two-sided, `4.39σ` one-sided) | `paper4_t5_dual_referee_audits.log` |
+| cold mirror wall | `x < 0.4654` (0.7 MeV), `< 0.4487` (CMB), `< 0.3000` (CMB-S4); `D > 12.3–22.7` layers | `paper4_t2`, `paper4_t4` |
 | provenance | `191` checks: `175 PASS / 0 FAIL / 16 log-only` | `tools/verify_paper4_numbers.py` |
 | Lean | `74` Paper 4 theorems inside the `183`-theorem `E8Core` chain; `0 sorry`, `0 native_decide` | `tools/verify_lean.sh --static` |
 
@@ -123,7 +123,13 @@ Author: Yen-Fu Chen (ORCID [0009-0007-5349-6846](https://orcid.org/0009-0007-534
   title  = {Phenomenological Benchmarks, Vacuum Stiffness Bounds, E6 Pati--Salam Unification,
             Internal A5-perp Mixing, and Mirror-Wall Constraints under Cut-and-Project E8 Boundary Conditions},
   year   = {2026},
-  doi    = {10.5281/zenodo.24889293},
+  doi    = {10.5281/zenodo.24889292},
   url    = {https://github.com/kqalea/e8-self-tuning-phenomenology}
 }
 ```
+
+Companion artifacts: Paper 2 [`10.5281/zenodo.24734895`](https://doi.org/10.5281/zenodo.24734895),
+Paper 3A [`10.5281/zenodo.24750508`](https://doi.org/10.5281/zenodo.24750508),
+Paper 3B [`10.5281/zenodo.24759523`](https://doi.org/10.5281/zenodo.24759523),
+Paper 5 [`10.5281/zenodo.24791749`](https://doi.org/10.5281/zenodo.24791749) (version DOI), and
+Paper 6 [`10.5281/zenodo.24858803`](https://doi.org/10.5281/zenodo.24858803).
